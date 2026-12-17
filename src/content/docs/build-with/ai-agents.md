@@ -1,6 +1,6 @@
 ---
 title: "AI & Agents"
-description: Build FeedSpring feeds with AI coding agents like Claude Code, Cursor, Codex, v0 and Lovable, using the FeedSpring skill, pre-made prompts and machine-readable docs.
+description: Build FeedSpring feeds with AI coding agents like Claude Code, Cursor, Codex, v0 and Lovable, using the FeedSpring skill and machine-readable docs.
 head:
   - tag: title
     content: "Build Social Feeds with AI Agents & Skills | FeedSpring"
@@ -23,12 +23,11 @@ If you are building visually in Webflow or Framer, a [pre-made component](https:
 
 ## How agents know about FeedSpring
 
-Agents get their FeedSpring knowledge from three places. Each one gives them the same rules, so they don't have to guess field names or scripts.
+Agents get their FeedSpring knowledge from two places. Both give them the same rules, so they don't have to guess field names or scripts.
 
 | Source | What it gives the agent | Best for |
 | --- | --- | --- |
 | [The FeedSpring skill](#the-feedspring-skill) | The full integration rules, field references and tested layout templates | Agents that support Agent Skills: Claude Code, Cursor, Codex and others |
-| [Pre-made prompts](#pre-made-prompts) | A ready-made brief for one layout, with a demo Feed ID | Any agent or chat assistant |
 | [Machine-readable docs](#machine-readable-docs) | This documentation as plain text and Markdown | Agents that browse the web or read URLs |
 
 ### The FeedSpring skill
@@ -49,13 +48,9 @@ With the skill installed, the agent knows how to:
 
 If your agent can't run commands, point it at the skill file directly: `https://github.com/feedspring/skills/blob/main/SKILL.md`.
 
-### Pre-made prompts
+### Writing a prompt
 
-Every component in the [FeedSpring component library](https://www.feedspring.com/components) comes with a prompt you can copy or download from the component's **Prompt** tab. The prompt describes the layout, links to a live reference and includes an HTML starting point. It also includes a demo Feed ID, so the agent can build a working preview before you have your own.
-
-The [AI agents page](https://www.feedspring.com/product/ai-agents) also has a starter prompt. It asks you a few questions first (your platform, feed source and preferred layout) and then builds the feed. You can open it directly in ChatGPT, Claude, Codex, Lovable or Gemini.
-
-You can also write your own prompt. Start it with the skill and describe what you want:
+Start your prompt with the skill and describe what you want:
 
 ```text
 Check the FeedSpring skill (npx skills add feedspring/skills), then add an
@@ -90,7 +85,7 @@ Install the skill if your agent supports it:
 npx skills add feedspring/skills
 ```
 
-Otherwise, use a [pre-made prompt](https://www.feedspring.com/components) or include `https://docs.feedspring.com/llms.txt` in your request.
+Otherwise, include `https://docs.feedspring.com/llms.txt` in your request.
 
 ### 3. Describe the feed
 

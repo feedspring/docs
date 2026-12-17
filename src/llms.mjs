@@ -59,7 +59,7 @@ ${pageIndex(sidebar)}`,
   promote: ['index', 'getting-started/**', 'attributes/reference', 'graphql-api/schema-reference'],
   optionalLinks: [
     { label: 'FeedSpring skill', url: 'https://github.com/feedspring/skills', description: 'instructions and templates for AI coding agents' },
-    { label: 'Components', url: 'https://www.feedspring.com/components', description: 'pre-made layouts, each with a prompt for AI agents' },
+    { label: 'Components', url: 'https://www.feedspring.com/components', description: 'pre-made layouts for Framer and Webflow' },
     { label: 'Pricing', url: 'https://www.feedspring.com/pricing' },
     { label: 'Changelog', url: `${site}/changelog.md`, description: 'product updates' },
     { label: 'Dashboard', url: 'https://app.feedspring.com', description: 'create feeds and find Feed IDs' },

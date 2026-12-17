@@ -17,7 +17,7 @@ export const onRequest = defineRouteMiddleware((context) => {
 	const index = pages.findIndex((page) => page.isCurrent);
 	if (index !== -1) route.pagination = { prev: pages[index - 1], next: pages[index + 1] };
 
-	// Docs pages only: the changelog and 404 page have no Markdown copy
+	// Pages with a Markdown copy only: not splash pages or the 404 page
 	if (!route.entry || route.entry.data.template === 'splash' || route.id === '404') return;
 
 	const site = context.site!;
