@@ -11,6 +11,15 @@ const markdownUrl = `/${id || 'index'}.md`;
 const prompt = encodeURIComponent(
 	`Read ${new URL(markdownUrl, Astro.site)} from the FeedSpring docs, then help me with what I'm building. Ask me which platform and feed source I use if you need to.`,
 );
+const assistants = [
+	{ icon: 'chatgpt', label: 'Open in ChatGPT', url: `https://chatgpt.com/?q=${prompt}` },
+	{ icon: 'claude', label: 'Open in Claude', url: `https://claude.ai/new?q=${prompt}` },
+	{ icon: 'perplexity', label: 'Open in Perplexity', url: `https://www.perplexity.ai/search?q=${prompt}` },
+];
+const links = [
+	{ icon: 'markdown', label: 'View as Markdown', hint: 'View this page as plain text', url: markdownUrl },
+	...assistants.map((item) => ({ ...item, hint: 'Ask questions about this page' })),
+];
 ---
 
 {section && <p class="section" data-pagefind-ignore>{section.label}</p>}
@@ -18,20 +27,37 @@ const prompt = encodeURIComponent(
 <div class="title-row">
 	<h1 id="_top">{entry.data.title}</h1>
 
-	<div class="actions" data-pagefind-ignore>
-		<copy-page data-url={markdownUrl}>
-			<button type="button" aria-live="polite">Copy page</button>
-		</copy-page>
+	<copy-page class="actions" data-url={markdownUrl} data-pagefind-ignore>
+		<button type="button" class="split copy" data-copy>
+			<span class="icon clipboard" aria-hidden="true"></span>
+			<span data-label aria-live="polite">Copy page</span>
+		</button>
 		<details>
-			<summary aria-label="More actions"><Icon name="down-caret" /></summary>
+			<summary class="split" aria-label="More actions"><Icon name="down-caret" /></summary>
 			<div class="menu">
-				<a href={markdownUrl}>View as Markdown</a>
-				<a href="/llms.txt">llms.txt</a>
-				<a href={`https://claude.ai/new?q=${prompt}`} target="_blank" rel="noopener">Open in Claude ↗</a>
-				<a href={`https://chatgpt.com/?q=${prompt}`} target="_blank" rel="noopener">Open in ChatGPT ↗</a>
+				<button type="button" class="item" data-copy>
+					<span class="tile" aria-hidden="true"><span class="icon clipboard"></span></span>
+					<span class="text">
+						<span class="title" data-label>Copy page</span>
+						<span class="hint">Copy page as Markdown for LLMs</span>
+					</span>
+				</button>
+				{
+					links.map((item) => (
+						<a class="item" href={item.url} target="_blank" rel="noopener">
+							<span class="tile" aria-hidden="true">
+								<span class={`icon ${item.icon}`} />
+							</span>
+							<span class="text">
+								<span class="title">{item.label} ↗</span>
+								<span class="hint">{item.hint}</span>
+							</span>
+						</a>
+					))
+				}
 			</div>
 		</details>
-	</div>
+	</copy-page>
 </div>
 
 {entry.data.description && <p class="description">{entry.data.description}</p>}
@@ -39,21 +65,26 @@ const prompt = encodeURIComponent(
 <script>
 	class CopyPage extends HTMLElement {
 		connectedCallback() {
-			const button = this.querySelector('button')!;
-			button.addEventListener('click', async () => {
-				const text = fetch(this.dataset.url!).then(async (response) => {
-					if (!response.ok) throw new Error(response.statusText);
-					return new Blob([await response.text()], { type: 'text/plain' });
-				});
-				try {
-					// Passing a promise keeps Safari's user-gesture permission
-					await navigator.clipboard.write([new ClipboardItem({ 'text/plain': text })]);
-					button.textContent = 'Copied';
-				} catch {
-					button.textContent = 'Copy failed';
-				}
-				setTimeout(() => (button.textContent = 'Copy page'), 2000);
-			});
+			// The header button and the menu item do the same, and both show the result
+			const labels = this.querySelectorAll('[data-label]');
+			const show = (text: string) => labels.forEach((label) => (label.textContent = text));
+
+			this.querySelectorAll('button[data-copy]').forEach((button) =>
+				button.addEventListener('click', async () => {
+					const text = fetch(this.dataset.url!).then(async (response) => {
+						if (!response.ok) throw new Error(response.statusText);
+						return new Blob([await response.text()], { type: 'text/plain' });
+					});
+					try {
+						// Passing a promise keeps Safari's user-gesture permission
+						await navigator.clipboard.write([new ClipboardItem({ 'text/plain': text })]);
+						show('Copied');
+					} catch {
+						show('Copy failed');
+					}
+					setTimeout(() => show('Copy page'), 2000);
+				}),
+			);
 		}
 	}
 	customElements.define('copy-page', CopyPage);
@@ -96,12 +127,14 @@ const prompt = encodeURIComponent(
 	.actions {
 		display: flex;
 		margin-top: 0;
+		/* Stays on the right when it wraps under a long title, so the menu fits */
+		margin-inline-start: auto;
 		font-size: var(--sl-text-xs);
 	}
-	button,
-	summary {
+	.split {
 		display: flex;
 		align-items: center;
+		gap: 0.5rem;
 		height: 2rem;
 		margin-top: 0;
 		border: 1px solid var(--sl-color-hairline);
@@ -110,7 +143,7 @@ const prompt = encodeURIComponent(
 		font: inherit;
 		cursor: pointer;
 	}
-	button {
+	.copy {
 		padding-inline: 0.75rem;
 		border-radius: 0.5rem 0 0 0.5rem;
 	}
@@ -127,38 +160,91 @@ const prompt = encodeURIComponent(
 	summary::-webkit-details-marker {
 		display: none;
 	}
-	button:hover,
-	summary:hover {
+	details[open] summary :global(svg) {
+		transform: rotate(180deg);
+	}
+	.split:hover {
 		background: var(--sl-color-gray-6);
 		color: var(--sl-color-white);
 	}
 	.menu {
 		position: absolute;
-		inset-inline-start: 0;
+		inset-inline-end: 0;
 		z-index: 2;
-		min-width: 11rem;
+		width: min(19rem, 100vw - 2rem);
 		margin-top: 0.375rem;
-		padding: 0.25rem;
+		padding: 0.375rem;
 		border: 1px solid var(--sl-color-hairline);
-		border-radius: 0.75rem;
+		border-radius: 1rem;
 		background: var(--sl-color-black);
 		box-shadow: var(--sl-shadow-md);
 	}
-	.menu a {
-		display: block;
-		margin-top: 0;
-		padding: 0.375rem 0.625rem;
-		border-radius: 0.5rem;
+	.item {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		width: 100%;
+		margin: 0;
+		padding: 0.5rem;
+		border: 0;
+		border-radius: 0.625rem;
+		background: transparent;
+		font: inherit;
+		text-align: start;
 		text-decoration: none;
-		color: var(--sl-color-gray-2);
+		cursor: pointer;
 	}
-	.menu a:hover {
+	.item:hover {
 		background: var(--sl-color-gray-6);
+	}
+	.tile {
+		display: grid;
+		flex: none;
+		place-items: center;
+		width: 2.25rem;
+		height: 2.25rem;
+		margin: 0;
+		border: 1px solid var(--sl-color-hairline);
+		border-radius: 0.5rem;
+		color: var(--sl-color-gray-3);
+	}
+	.text {
+		display: flex;
+		flex-direction: column;
+		margin: 0;
+		line-height: 1.4;
+	}
+	.title {
+		margin: 0;
+		font-size: var(--sl-text-sm);
+		font-weight: 500;
 		color: var(--sl-color-white);
 	}
-	@media (min-width: 50rem) {
-		.menu {
-			inset-inline: auto 0;
-		}
+	.hint {
+		margin: 0;
+		color: var(--sl-color-gray-3);
+	}
+	.icon {
+		flex: none;
+		width: 1rem;
+		height: 1rem;
+		margin: 0;
+		background: currentColor;
+		mask: var(--icon) center / contain no-repeat;
+	}
+	.clipboard {
+		--icon: url('lucide-static/icons/clipboard.svg');
+	}
+	.markdown {
+		--icon: url('simple-icons/icons/markdown.svg');
+	}
+	.chatgpt {
+		--icon: url('../assets/banner/openai.svg');
+	}
+	.claude {
+		--icon: url('simple-icons/icons/claude.svg');
+	}
+	.perplexity {
+		--icon: url('simple-icons/icons/perplexity.svg');
 	}
 </style>
