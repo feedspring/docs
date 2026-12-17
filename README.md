@@ -31,6 +31,8 @@ image: ../../assets/changelog/short-title.png # optional
 What changed.
 ```
 
+The changelog is also published as `/changelog/rss.xml`, `/changelog.json` (JSON Feed) and `/changelog.md`.
+
 ## Deployment
 
 Cloudflare Pages: build command `pnpm build`, output directory `dist`.

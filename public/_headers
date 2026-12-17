@@ -14,3 +14,8 @@
 
 /_llms-txt/*
   X-Robots-Tag: noindex
+
+# The changelog as JSON Feed: public data, readable from the browser
+/changelog.json
+  Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex

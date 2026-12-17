@@ -27,6 +27,10 @@ const headings = years.flatMap(([year, list]) => [
         tag: 'link',
         attrs: { rel: 'alternate', type: 'application/rss+xml', title: 'FeedSpring Changelog', href: '/changelog/rss.xml' },
       },
+      {
+        tag: 'link',
+        attrs: { rel: 'alternate', type: 'application/feed+json', title: 'FeedSpring Changelog', href: '/changelog.json' },
+      },
     ],
   }}
   headings={headings}
