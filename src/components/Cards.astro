@@ -29,8 +29,8 @@
 		line-height: 1.5;
 		color: var(--sl-color-gray-3);
 		transition:
-			border-color 0.15s,
-			transform 0.15s;
+			border-color var(--fs-hover-transition),
+			transform var(--fs-hover-transition);
 	}
 	.sl-markdown-content .cards li:hover,
 	.sl-markdown-content .cards li:focus-within {
@@ -65,7 +65,7 @@
 		margin-bottom: 0.875rem;
 		border-radius: 0.625rem;
 		background: color-mix(in srgb, var(--brand) 12%, transparent);
-		transition: background-color 0.15s;
+		transition: background-color var(--fs-hover-transition);
 	}
 	.sl-markdown-content .cards li:hover::before {
 		background: color-mix(in srgb, var(--brand) 20%, transparent);

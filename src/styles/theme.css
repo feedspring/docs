@@ -89,6 +89,24 @@ h1#_top,
 	text-decoration-thickness: 1px;
 }
 
+/* Link hovers ease in and out */
+:root {
+	--fs-hover-transition: 300ms ease;
+}
+a {
+	transition:
+		color var(--fs-hover-transition),
+		background-color var(--fs-hover-transition),
+		border-color var(--fs-hover-transition),
+		text-decoration-color var(--fs-hover-transition),
+		opacity var(--fs-hover-transition);
+}
+@media (prefers-reduced-motion: reduce) {
+	:root {
+		--fs-hover-transition: 0s;
+	}
+}
+
 /* Sidebar: no guide lines or uppercase */
 .sidebar-content .group-label .large {
 	font-size: var(--sl-text-sm);
