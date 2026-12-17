@@ -10,12 +10,12 @@ const query = encodeURIComponent(banner.prompt);
 	<Image class="photo" src={sky} alt="" width={460} />
 	<div class="body">
 		<p>{banner.text}</p>
-		<a class="cta" href={banner.cta.href}>{banner.cta.label} ↗</a>
+		<a class="cta" href={banner.cta.href} data-traffic-event="banner-cta">{banner.cta.label} ↗</a>
 		<div class="assistants">
-			<a class="claude" href={`https://claude.ai/new?q=${query}`} target="_blank" rel="noopener" aria-label="Ask Claude" title="Ask Claude"></a>
-			<a class="chatgpt" href={`https://chatgpt.com/?q=${query}`} target="_blank" rel="noopener" aria-label="Ask ChatGPT" title="Ask ChatGPT"></a>
+			<a class="claude" data-traffic-event="banner-assistant" href={`https://claude.ai/new?q=${query}`} target="_blank" rel="noopener" aria-label="Ask Claude" title="Ask Claude"></a>
+			<a class="chatgpt" data-traffic-event="banner-assistant" href={`https://chatgpt.com/?q=${query}`} target="_blank" rel="noopener" aria-label="Ask ChatGPT" title="Ask ChatGPT"></a>
 			<!-- Gemini has no documented way to pass a prompt in the URL, so it is copied first -->
-			<a class="gemini" href="https://gemini.google.com/app" target="_blank" rel="noopener" data-prompt={banner.prompt} aria-label="Copy the prompt and open Gemini" title="Copy the prompt and open Gemini"></a>
+			<a class="gemini" data-traffic-event="banner-assistant" href="https://gemini.google.com/app" target="_blank" rel="noopener" data-prompt={banner.prompt} aria-label="Copy the prompt and open Gemini" title="Copy the prompt and open Gemini"></a>
 		</div>
 		<p class="status" role="status"></p>
 	</div>

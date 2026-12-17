@@ -18,7 +18,7 @@ issueUrl.searchParams.set(
 	hasIssueLink && (
 		<div class="feedback print:hidden" data-pagefind-ignore>
 			<span>Something wrong on this page?</span>
-			<a href={issueUrl.href} target="_blank" rel="noopener">
+			<a href={issueUrl.href} target="_blank" rel="noopener" data-traffic-event="raise-issue">
 				<span class="icon" aria-hidden="true" />
 				Raise issue
 			</a>

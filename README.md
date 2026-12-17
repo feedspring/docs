@@ -33,6 +33,13 @@ What changed.
 
 The changelog is also published as `/changelog/rss.xml`, `/changelog.json` (JSON Feed) and `/changelog.md`.
 
+## Analytics
+
+Page views and events go to our own Web Traffic server (`src/analytics.mjs`), without cookies, and only from `docs.feedspring.com`.
+
+- Buttons: add a `data-traffic-event="name"` attribute
+- Search: `src/scripts/search-analytics.ts` sends the query and the number of results, with Feed IDs and emails masked
+
 ## Deployment
 
 Releases are managed by [release-please](https://github.com/googleapis/release-please), so commits follow [Conventional Commits](https://www.conventionalcommits.org).

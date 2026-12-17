@@ -3,6 +3,7 @@ import starlight from '@astrojs/starlight';
 import starlightLinksValidator from 'starlight-links-validator';
 import starlightLlmsTxt from 'starlight-llms-txt';
 import { llmsTxtOptions } from './src/llms.mjs';
+import { analyticsLoader } from './src/analytics.mjs';
 
 // [page, icon] — icons are declared in src/styles/icons.css
 const page = ([slug, icon]) => ({ slug, attrs: { 'data-icon': icon ?? 'none' } });
@@ -60,6 +61,7 @@ export default defineConfig({
         // Fallback for browsers without SVG favicons
         { tag: 'link', attrs: { rel: 'icon', href: '/favicon.png', sizes: '32x32', type: 'image/png' } },
         { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
+        { tag: 'script', content: analyticsLoader },
         { tag: 'meta', attrs: { property: 'og:image', content: shareImage } },
         { tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
         { tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },

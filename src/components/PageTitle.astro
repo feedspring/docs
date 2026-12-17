@@ -28,14 +28,14 @@ const links = [
 	<h1 id="_top">{entry.data.title}</h1>
 
 	<copy-page class="actions" data-url={markdownUrl} data-pagefind-ignore>
-		<button type="button" class="split copy" data-copy>
+		<button type="button" class="split copy" data-copy data-traffic-event="copy-page">
 			<span class="icon clipboard" aria-hidden="true"></span>
 			<span data-label aria-live="polite">Copy page</span>
 		</button>
 		<details>
 			<summary class="split" aria-label="More actions"><Icon name="down-caret" /></summary>
 			<div class="menu">
-				<button type="button" class="item" data-copy>
+				<button type="button" class="item" data-copy data-traffic-event="copy-page">
 					<span class="tile" aria-hidden="true"><span class="icon clipboard"></span></span>
 					<span class="text">
 						<span class="title" data-label>Copy page</span>
@@ -44,7 +44,13 @@ const links = [
 				</button>
 				{
 					links.map((item) => (
-						<a class="item" href={item.url} target="_blank" rel="noopener">
+						<a
+							class="item"
+							href={item.url}
+							target="_blank"
+							rel="noopener"
+							data-traffic-event={item.icon === 'markdown' ? 'view-markdown' : `open-${item.icon}`}
+						>
 							<span class="tile" aria-hidden="true">
 								<span class={`icon ${item.icon}`} />
 							</span>
