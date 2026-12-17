@@ -35,4 +35,15 @@ The changelog is also published as `/changelog/rss.xml`, `/changelog.json` (JSON
 
 ## Deployment
 
-Cloudflare Pages: build command `pnpm build`, output directory `dist`.
+Releases are managed by [release-please](https://github.com/googleapis/release-please), so commits follow [Conventional Commits](https://www.conventionalcommits.org).
+
+1. Merging into `main` opens or updates a release pull request. The site does not change yet.
+2. Merging the release pull request publishes a GitHub release and deploys to Cloudflare Pages.
+
+To redeploy `main`, run the **Release** workflow manually. Pull requests are only built, not deployed.
+
+One-time setup:
+
+- Cloudflare Pages project (Direct Upload): `pnpm dlx wrangler pages project create feedspring-docs --production-branch=main`
+- Repository secrets: `CLOUDFLARE_API_TOKEN` (Cloudflare Pages: Edit) and `CLOUDFLARE_ACCOUNT_ID`
+- Settings → Actions → General: allow GitHub Actions to create and approve pull requests
