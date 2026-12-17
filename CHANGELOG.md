@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.2.0](https://github.com/feedspring/docs/compare/v1.1.0...v1.2.0) (2026-12-17)
+
+
+### Features
+
+* **docs:** mark unread changelog entries in the header ([8e4fe2c](https://github.com/feedspring/docs/commit/8e4fe2c0502b859b11108b556f80b66c51c86743))
+
+
+### Bug Fixes
+
+* **docs:** pad the notes inside code tabs ([d91f97b](https://github.com/feedspring/docs/commit/d91f97b71646ee1ec4716cfc766cdf720f999630))
+
+
+### Design
+
+* **docs:** join code tabs and code blocks into one card ([73659d6](https://github.com/feedspring/docs/commit/73659d6373da428333887db9ecdaf224073379b0))
+
 ## [1.1.0](https://github.com/feedspring/docs/compare/v1.0.1...v1.1.0) (2026-12-17)
 
 
