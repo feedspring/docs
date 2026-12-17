@@ -55,8 +55,10 @@ export default defineConfig({
         dark: './src/assets/logo-dark.svg',
         replacesTitle: true,
       },
-      favicon: '/favicon.png',
+      favicon: '/favicon.svg',
       head: [
+        // Fallback for browsers without SVG favicons
+        { tag: 'link', attrs: { rel: 'icon', href: '/favicon.png', sizes: '32x32', type: 'image/png' } },
         { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
         { tag: 'meta', attrs: { property: 'og:image', content: shareImage } },
         { tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
@@ -81,7 +83,7 @@ export default defineConfig({
                 '@id': 'https://www.feedspring.com/#organization',
                 name: 'FeedSpring',
                 url: 'https://www.feedspring.com/',
-                logo: `${site}/apple-touch-icon.png`,
+                logo: `${site}/logo.png`,
                 sameAs: ['https://x.com/feedspring_', 'https://www.linkedin.com/company/feedspring/', 'https://github.com/feedspring'],
               },
             ],

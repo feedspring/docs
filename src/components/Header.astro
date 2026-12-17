@@ -7,7 +7,10 @@ import Tabs from './Tabs.astro';
 ---
 
 <div class="header-row">
-	<div class="title"><SiteTitle /></div>
+	<div class="title">
+		<SiteTitle />
+		<span class="label">Docs</span>
+	</div>
 	<div class="tabs print:hidden"><Tabs /></div>
 	<div class="actions print:hidden">
 		<Search />
@@ -27,10 +30,21 @@ import Tabs from './Tabs.astro';
 	}
 	.title {
 		display: flex;
+		align-items: center;
+		gap: 0.5rem;
 		min-width: 0;
 		overflow: clip;
 		padding: 0.25rem;
 		margin: -0.25rem;
+	}
+	.label {
+		padding: 0 0.5rem;
+		border: 1px solid var(--sl-color-hairline);
+		border-radius: 99px;
+		font-size: var(--sl-text-xs);
+		font-weight: 500;
+		line-height: 1.375rem;
+		color: var(--sl-color-gray-3);
 	}
 	.actions {
 		display: flex;
