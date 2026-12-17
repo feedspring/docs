@@ -16,7 +16,7 @@
 /* Dark theme */
 :root {
 	--sl-font: 'Inter Variable';
-	--sl-font-mono: 'IBM Plex Mono';
+	--sl-font-mono: 'Paper Mono Variable';
 	--fs-font-heading: 'Britti Sans', 'Inter Variable', sans-serif;
 
 	--sl-content-width: 48rem;

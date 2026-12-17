@@ -25,8 +25,7 @@ export default defineConfig({
       head: [{ tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } }],
       customCss: [
         '@fontsource-variable/inter',
-        '@fontsource/ibm-plex-mono/400.css',
-        '@fontsource/ibm-plex-mono/600.css',
+        '@fontsource-variable/paper-mono',
         './src/styles/theme.css',
         './src/styles/icons.css',
         './src/styles/search.css',
@@ -42,6 +41,8 @@ export default defineConfig({
       },
       routeMiddleware: './src/routeData.ts',
       expressiveCode: {
+        themes: ['github-dark', 'github-light'],
+        useStarlightUiThemeColors: true,
         styleOverrides: {
           borderRadius: '0.75rem',
           borderColor: 'var(--sl-color-hairline)',
