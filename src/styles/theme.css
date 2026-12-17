@@ -304,3 +304,55 @@ site-search > button[data-open-modal] > :is(span, kbd) {
 	border-radius: 50%;
 	background: var(--sl-color-accent);
 }
+
+/* Tabs that hold code are one card: the tabs are the header of the code block */
+starlight-tabs:has(.expressive-code) {
+	display: block;
+	overflow: hidden;
+	border: 1px solid var(--sl-color-hairline);
+	border-radius: 0.75rem;
+}
+starlight-tabs:has(.expressive-code) .tablist-wrapper {
+	overflow-x: auto;
+	padding: 0.375rem;
+	border-bottom: 1px solid var(--sl-color-hairline);
+	scrollbar-width: none;
+}
+starlight-tabs:has(.expressive-code) [role='tablist'] {
+	gap: 0.25rem;
+	border: 0;
+}
+starlight-tabs:has(.expressive-code) [role='tablist'] li {
+	margin: 0;
+}
+starlight-tabs:has(.expressive-code) [role='tablist'] [role='tab'] {
+	box-shadow: none;
+	margin: 0;
+	padding: 0.25rem 0.875rem;
+	border: 0;
+	border-radius: 99px;
+	font-size: var(--sl-text-sm);
+	font-weight: 500;
+	color: var(--sl-color-gray-3);
+}
+starlight-tabs:has(.expressive-code) [role='tablist'] [role='tab']:hover {
+	color: var(--sl-color-white);
+}
+starlight-tabs:has(.expressive-code) [role='tablist'] [role='tab'][aria-selected='true'] {
+	background: var(--sl-color-gray-6);
+	color: var(--sl-color-white);
+}
+starlight-tabs:has(.expressive-code) [role='tabpanel'] {
+	margin-top: 0;
+}
+/* The card draws the frame, so the code block drops its own */
+starlight-tabs:has(.expressive-code) .expressive-code .frame {
+	box-shadow: none;
+}
+starlight-tabs:has(.expressive-code) .expressive-code .frame .header {
+	display: none;
+}
+starlight-tabs:has(.expressive-code) .expressive-code .frame pre {
+	border: 0;
+	border-radius: 0;
+}
