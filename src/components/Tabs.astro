@@ -1,16 +1,49 @@
 ---
+import { getEntries } from '../changelog/entries';
 import { getTabs } from '../navigation';
+
+const [latest] = await getEntries();
 ---
 
 <nav aria-label="Sections">
 	{
 		getTabs(Astro.url.pathname).map((tab) => (
-			<a href={tab.href} aria-current={tab.isCurrent ? 'true' : undefined}>
+			<a
+				href={tab.href}
+				aria-current={tab.isCurrent ? 'true' : undefined}
+				data-latest={tab.id === 'changelog' ? latest?.id : undefined}
+				data-latest-date={tab.id === 'changelog' ? latest?.data.date.toISOString() : undefined}
+			>
 				{tab.label}
+				{tab.id === 'changelog' && (
+					<span class="changelog-dot">
+						<span class="sr-only">(new updates)</span>
+					</span>
+				)}
 			</a>
 		))
 	}
 </nav>
+
+<script>
+	// Marks the changelog as unread: `data-changelog-new` on <html> shows the dots
+	const storageKey = 'fs-changelog-seen';
+	const tab = document.querySelector<HTMLAnchorElement>('a[data-latest]');
+
+	if (tab) {
+		const { latest, latestDate } = tab.dataset;
+		const limit = new Date();
+		limit.setMonth(limit.getMonth() - 3);
+
+		try {
+			if (location.pathname.startsWith('/changelog')) localStorage.setItem(storageKey, latest!);
+			const unread = localStorage.getItem(storageKey) !== latest;
+			document.documentElement.toggleAttribute('data-changelog-new', unread && new Date(latestDate!) > limit);
+		} catch {
+			// Without storage there is no way to know what was read, so no dot
+		}
+	}
+</script>
 
 <style>
 	nav {
@@ -18,6 +51,8 @@ import { getTabs } from '../navigation';
 		gap: 0.25rem;
 	}
 	a {
+		display: flex;
+		align-items: center;
 		padding: 0.25rem 1rem;
 		border-radius: 99px;
 		font-size: var(--sl-text-sm);
