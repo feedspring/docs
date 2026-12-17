@@ -72,6 +72,8 @@ const headings = entries.map((entry) => ({ depth: 2, slug: entry.anchor, text: e
   .cover {
     border: 1px solid var(--sl-color-hairline);
     border-radius: 0.75rem;
+    /* Some covers are transparent and drawn for a light background */
+    background: #f7f8fa;
   }
   .author {
     display: flex;
