@@ -1,0 +1,47 @@
+# First match wins: keep specific rules above the /introduction splat.
+
+# Pages moved or removed earlier
+/delivery-methods/attributes-html /attributes/overview/ 301
+/introduction/delivery-methods/attributes-html /attributes/overview/ 301
+/delivery-methods/react-components /build-with/react-nextjs/ 301
+/introduction/delivery-methods/react-components /build-with/react-nextjs/ 301
+/delivery-methods/webflow-components /build-with/webflow/ 301
+/introduction/delivery-methods/webflow-components /build-with/webflow/ 301
+/delivery-methods/framer-components /build-with/framer/ 301
+/introduction/delivery-methods/framer-components /build-with/framer/ 301
+/delivery-methods/api-graphql /graphql-api/overview/ 301
+/introduction/delivery-methods/api-graphql /graphql-api/overview/ 301
+/attributes-reference /attributes/reference/ 301
+/introduction/attributes-reference /attributes/reference/ 301
+/core-concepts/filtering-and-limits /attributes/feed-options/ 301
+/introduction/core-concepts/filtering-and-limits /attributes/feed-options/ 301
+/core-concepts/rendering-behaviour /attributes/rendering/ 301
+/introduction/core-concepts/rendering-behaviour /attributes/rendering/ 301
+/feeds/youtube / 301
+/introduction/feeds/youtube / 301
+/recipes/styling-stars /attributes/special-fields/ 301
+/introduction/recipes/styling-stars /attributes/special-fields/ 301
+/recipes/dynamic-rendering /attributes/rendering/ 301
+/introduction/recipes/dynamic-rendering /attributes/rendering/ 301
+/recipes/skeleton-loaders /attributes/loading-and-events/ 301
+/introduction/recipes/skeleton-loaders /attributes/loading-and-events/ 301
+
+# Links with the older /feedspring prefix, still used on www.feedspring.com
+/feedspring/getting-started/faq-and-troubleshooting /attributes/troubleshooting/ 301
+/feedspring/getting-started/getting-started /getting-started/quickstart/ 301
+/feedspring/getting-started/options-and-advanced/custom-code /attributes/installation/ 301
+/feedspring/getting-started/options-and-advanced/feed-options /attributes/feed-options/ 301
+/feedspring/getting-started/options-and-advanced/timestamps /attributes/special-fields/#feed-timestamp 301
+/feedspring / 301
+/feedspring/* /:splat 301
+
+# Sitemaps
+/sitemap.xml /sitemap-index.xml 301
+/introduction/sitemap.xml /sitemap-index.xml 301
+/introduction/sitemap-pages.xml /sitemap-index.xml 301
+
+# GitBook served everything under /introduction
+/introduction/getting-started/readme / 301
+/introduction/getting-started/readme.md /index.md 301
+/introduction / 301
+/introduction/* /:splat 301

@@ -1,0 +1,88 @@
+---
+import Search from 'virtual:starlight/components/Search';
+import SiteTitle from 'virtual:starlight/components/SiteTitle';
+import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
+import { links } from '../navigation';
+import Tabs from './Tabs.astro';
+---
+
+<div class="header-row">
+	<div class="title"><SiteTitle /></div>
+	<div class="tabs print:hidden"><Tabs /></div>
+	<div class="actions print:hidden">
+		<Search />
+		<a class="pill website" href={links.website}>Website</a>
+		<a class="pill dashboard" href={links.dashboard}>Dashboard</a>
+		<div class="theme"><ThemeSelect /></div>
+	</div>
+</div>
+
+<style>
+	.header-row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		height: 100%;
+	}
+	.title {
+		display: flex;
+		min-width: 0;
+		overflow: clip;
+		padding: 0.25rem;
+		margin: -0.25rem;
+	}
+	.actions {
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		gap: 0.5rem;
+	}
+	.pill {
+		padding: 0.25rem 1rem;
+		border: 1px solid var(--sl-color-hairline);
+		border-radius: 99px;
+		font-size: var(--sl-text-sm);
+		font-weight: 500;
+		line-height: 1.5rem;
+		text-decoration: none;
+		color: var(--sl-color-white);
+	}
+	.pill:hover {
+		border-color: var(--sl-color-gray-4);
+	}
+	.dashboard {
+		border-color: var(--sl-color-white);
+		background: var(--sl-color-white);
+		color: var(--sl-color-black);
+	}
+	.dashboard:hover {
+		opacity: 0.85;
+	}
+	.tabs,
+	.pill,
+	.theme {
+		display: none;
+	}
+	@media (min-width: 50rem) {
+		.dashboard,
+		.theme {
+			display: block;
+		}
+	}
+	@media (min-width: 62rem) {
+		.header-row {
+			display: grid;
+			/* Equal side columns keep the tabs in the middle of the page */
+			grid-template-columns: 1fr auto 1fr;
+		}
+		.tabs {
+			display: block;
+		}
+	}
+	@media (min-width: 72rem) {
+		.website {
+			display: block;
+		}
+	}
+</style>

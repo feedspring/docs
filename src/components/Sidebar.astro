@@ -1,0 +1,34 @@
+---
+import Default from '@astrojs/starlight/components/Sidebar.astro';
+import SocialIcons from 'virtual:starlight/components/SocialIcons';
+import Tabs from './Tabs.astro';
+---
+
+<div class="tabs"><Tabs /></div>
+<Default><slot /></Default>
+<div class="social"><SocialIcons /></div>
+
+<style>
+	.tabs :global(nav) {
+		flex-direction: column;
+	}
+	.social {
+		display: none;
+		gap: 0.25rem;
+		margin-top: auto;
+		/* The line spans the sidebar, the icons stay aligned with the menu icons */
+		margin-inline: calc(-1 * var(--sl-sidebar-pad-x));
+		padding: 0.75rem var(--sl-sidebar-pad-x);
+		border-top: 1px solid var(--sl-color-hairline);
+	}
+	@media (min-width: 50rem) {
+		.social {
+			display: flex;
+		}
+	}
+	@media (min-width: 62rem) {
+		.tabs {
+			display: none;
+		}
+	}
+</style>

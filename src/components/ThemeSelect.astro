@@ -1,0 +1,71 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+---
+
+<theme-toggle>
+	<button type="button">
+		<Icon name="sun" class="light" />
+		<Icon name="moon" class="dark" />
+		<Icon name="laptop" class="auto" />
+	</button>
+</theme-toggle>
+
+<script>
+	type Theme = 'auto' | 'light' | 'dark';
+	const order: Theme[] = ['auto', 'light', 'dark'];
+	// The same key and values as Starlight's ThemeProvider reads before the first paint
+	const storageKey = 'starlight-theme';
+	const system = matchMedia('(prefers-color-scheme: light)');
+
+	const load = (): Theme => {
+		const value = localStorage.getItem(storageKey);
+		return value === 'light' || value === 'dark' ? value : 'auto';
+	};
+
+	const apply = (theme: Theme) => {
+		document.documentElement.dataset.theme =
+			theme === 'auto' ? (system.matches ? 'light' : 'dark') : theme;
+		document.querySelectorAll<HTMLElement>('theme-toggle').forEach((toggle) => {
+			toggle.dataset.value = theme;
+			const label = `Theme: ${theme === 'auto' ? 'system' : theme}`;
+			toggle.querySelector('button')!.title = label;
+			toggle.querySelector('button')!.ariaLabel = label;
+		});
+	};
+
+	system.addEventListener('change', () => load() === 'auto' && apply('auto'));
+
+	class ThemeToggle extends HTMLElement {
+		connectedCallback() {
+			apply(load());
+			this.querySelector('button')!.addEventListener('click', () => {
+				const next = order[(order.indexOf(load()) + 1) % order.length];
+				localStorage.setItem(storageKey, next === 'auto' ? '' : next);
+				apply(next);
+			});
+		}
+	}
+	customElements.define('theme-toggle', ThemeToggle);
+</script>
+
+<style>
+	button {
+		display: grid;
+		place-items: center;
+		width: 2.25rem;
+		height: 2.25rem;
+		border: 0;
+		border-radius: 50%;
+		background: var(--sl-color-gray-6);
+		color: var(--sl-color-gray-2);
+		cursor: pointer;
+	}
+	button:hover {
+		color: var(--sl-color-white);
+	}
+	theme-toggle:not([data-value='light']) :global(.light),
+	theme-toggle:not([data-value='dark']) :global(.dark),
+	theme-toggle:not([data-value='auto'], :not([data-value])) :global(.auto) {
+		display: none;
+	}
+</style>

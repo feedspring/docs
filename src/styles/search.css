@@ -1,0 +1,185 @@
+/*
+ * Search dialog, styled like a command palette.
+ * Starlight and Pagefind styles live in cascade layers, so these unlayered rules win.
+ */
+site-search dialog {
+	background: var(--sl-color-black);
+	border: 1px solid var(--sl-color-hairline);
+	box-shadow: 0 24px 64px -12px rgb(0 0 0 / 0.3);
+}
+site-search dialog::backdrop {
+	background: color-mix(in srgb, #050414 45%, transparent);
+}
+site-search .dialog-frame {
+	gap: 0;
+	padding: 0;
+}
+
+#starlight__search {
+	--pagefind-ui-scale: 0.8;
+}
+
+/* Input: no box of its own, only a line under it */
+#starlight__search .pagefind-ui__form {
+	position: relative;
+}
+#starlight__search .pagefind-ui__form::before {
+	top: 1.25rem;
+	left: 1.25rem;
+	width: 1rem;
+	height: 1rem;
+	background-color: var(--sl-color-gray-3);
+}
+#starlight__search .pagefind-ui__search-input {
+	height: 3.5rem;
+	padding: 0 6rem 0 3rem;
+	border: 0;
+	border-bottom: 1px solid var(--sl-color-hairline);
+	border-radius: 0;
+	outline: 0;
+	background: transparent;
+	font-size: 1rem;
+}
+#starlight__search .pagefind-ui__search-clear {
+	top: 0.75rem;
+	height: 2rem;
+	width: 2rem;
+	inset-inline-end: calc(var(--sl-search-cancel-space) + 0.5rem);
+	border-radius: 0.5rem;
+}
+#starlight__search .pagefind-ui__search-clear::before {
+	background-color: var(--sl-color-gray-3);
+}
+
+#starlight__search .pagefind-ui__drawer {
+	margin: 0;
+	max-height: calc(100dvh - 3.5rem);
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+#starlight__search .pagefind-ui__results-area {
+	margin: 0;
+	padding: 0.5rem;
+}
+#starlight__search .pagefind-ui__message {
+	height: auto;
+	margin: 0;
+	padding: 0.5rem 0.75rem;
+	font-size: var(--sl-text-xs);
+	font-weight: 500;
+	color: var(--sl-color-gray-3);
+}
+#starlight__search .pagefind-ui__results {
+	margin: 0;
+}
+#starlight__search .pagefind-ui__results > * + * {
+	margin-top: 0.5rem;
+}
+#starlight__search .pagefind-ui__result {
+	display: block;
+}
+#starlight__search .pagefind-ui__result-inner {
+	gap: 0.125rem;
+}
+
+/* No page icons or tree lines */
+#starlight__search .pagefind-ui__result-inner > .pagefind-ui__result-title::before,
+#starlight__search .pagefind-ui__result-nested::before {
+	content: none;
+}
+
+/* Page title as a small group label */
+#starlight__search .pagefind-ui__result-inner > .pagefind-ui__result-title {
+	padding: 0.375rem 0.75rem;
+	border-radius: 0.625rem;
+	background: transparent;
+	font-size: var(--sl-text-xs);
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+#starlight__search .pagefind-ui__result-inner > .pagefind-ui__result-title .pagefind-ui__result-link {
+	color: var(--sl-color-gray-3);
+}
+
+#starlight__search .pagefind-ui__result-nested,
+#starlight__search .pagefind-ui__result-inner > .pagefind-ui__result-excerpt {
+	padding: 0.5rem 0.75rem;
+	border-radius: 0.625rem;
+	background: transparent;
+}
+#starlight__search .pagefind-ui__result-nested .pagefind-ui__result-title {
+	font-size: 0.9375rem;
+}
+
+/* The highlighted row replaces the outlines */
+#starlight__search .pagefind-ui__result-inner > .pagefind-ui__result-title:is(:hover, :focus-within),
+#starlight__search .pagefind-ui__result-nested:is(:hover, :focus-within) {
+	outline: 0;
+	background: var(--sl-color-accent-low);
+}
+#starlight__search .pagefind-ui__result-link:focus-visible {
+	outline: 0;
+}
+
+#starlight__search .pagefind-ui__result-excerpt {
+	display: -webkit-box;
+	overflow: hidden;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+	min-width: 0;
+	margin: 0.125rem 0 0;
+	font-size: 0.8125rem;
+	line-height: 1.5;
+	color: var(--sl-color-gray-3);
+}
+#starlight__search mark {
+	color: var(--sl-color-text-accent);
+}
+
+#starlight__search .pagefind-ui__button {
+	height: 2.25rem;
+	margin-top: 0.5rem;
+	border: 1px solid var(--sl-color-hairline);
+	border-radius: 0.625rem;
+	background: transparent;
+	font-size: var(--sl-text-sm);
+}
+
+/* Phones: full screen, with the Cancel button beside the input */
+site-search button[data-close-modal] {
+	top: 0;
+	right: 0.75rem;
+	height: 3.5rem;
+	z-index: 3;
+	font-size: var(--sl-text-sm);
+}
+
+@media (min-width: 50rem) {
+	site-search dialog {
+		margin-top: 12vh;
+		min-height: 0;
+		max-height: min(36rem, 76vh);
+		border-radius: 1rem;
+		overflow: hidden;
+	}
+	#starlight__search .pagefind-ui__drawer {
+		max-height: calc(min(36rem, 76vh) - 3.5rem - 2px);
+	}
+	#starlight__search .pagefind-ui__form::after {
+		content: 'Esc';
+		position: absolute;
+		top: 1.0625rem;
+		right: 1rem;
+		padding: 0 0.375rem;
+		border: 1px solid var(--sl-color-hairline);
+		border-radius: 0.375rem;
+		font-size: var(--sl-text-2xs);
+		line-height: 1.25rem;
+		color: var(--sl-color-gray-3);
+		pointer-events: none;
+	}
+	#starlight__search .pagefind-ui__search-clear {
+		inset-inline-end: 3.5rem;
+	}
+}

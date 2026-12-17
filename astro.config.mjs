@@ -1,0 +1,85 @@
+import { defineConfig } from 'astro/config';
+import starlight from '@astrojs/starlight';
+import starlightLinksValidator from 'starlight-links-validator';
+import starlightLlmsTxt from 'starlight-llms-txt';
+
+// [page, icon] — icons are declared in src/styles/icons.css
+const page = ([slug, icon]) => ({ slug, attrs: { 'data-icon': icon ?? 'none' } });
+
+const group = (label, directory, pages) => ({
+  label,
+  items: pages.map(([name, icon]) => page([`${directory}/${name}`, icon])),
+});
+
+export default defineConfig({
+  site: 'https://docs.feedspring.com',
+  integrations: [
+    starlight({
+      title: 'FeedSpring',
+      logo: {
+        light: './src/assets/logo-light.svg',
+        dark: './src/assets/logo-dark.svg',
+        replacesTitle: true,
+      },
+      favicon: '/favicon.png',
+      head: [{ tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } }],
+      customCss: [
+        '@fontsource-variable/inter',
+        '@fontsource/ibm-plex-mono/400.css',
+        '@fontsource/ibm-plex-mono/600.css',
+        './src/styles/theme.css',
+        './src/styles/icons.css',
+        './src/styles/search.css',
+      ],
+      components: {
+        Header: './src/components/Header.astro',
+        MobileMenuFooter: './src/components/MobileMenuFooter.astro',
+        PageSidebar: './src/components/PageSidebar.astro',
+        PageTitle: './src/components/PageTitle.astro',
+        Sidebar: './src/components/Sidebar.astro',
+        ThemeSelect: './src/components/ThemeSelect.astro',
+      },
+      routeMiddleware: './src/routeData.ts',
+      expressiveCode: {
+        styleOverrides: {
+          borderRadius: '0.75rem',
+          borderColor: 'var(--sl-color-hairline)',
+          codeFontFamily: 'var(--sl-font-mono)',
+        },
+      },
+      social: [
+        { icon: 'discord', label: 'Discord', href: 'https://discord.gg/B7p7Qzb6Br' },
+        { icon: 'x.com', label: 'X', href: 'https://x.com/feedspring_' },
+        { icon: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/company/feedspring/' },
+      ],
+      plugins: [starlightLinksValidator(), starlightLlmsTxt()],
+      sidebar: [
+        {
+          label: 'Getting Started',
+          items: [
+            { label: 'Introduction', link: '/', attrs: { 'data-icon': 'hand' } },
+            page(['getting-started/choose-your-setup', 'signs-post']),
+            page(['getting-started/quickstart', 'book']),
+          ],
+        },
+        group('Build with', 'build-with', [['webflow', 'webflow'], ['framer', 'framer'], ['react-nextjs', 'react']]),
+        group('GraphQL API', 'graphql-api', [
+          ['overview', 'code'], ['quickstart', 'bolt'], ['querying-feeds', 'magnifying-glass'], ['images', 'image'],
+          ['access-and-security', 'lock'], ['errors', 'triangle-exclamation'], ['limits-and-caching', 'gauge'],
+          ['schema-reference', 'sitemap'],
+        ]),
+        group('Attributes', 'attributes', [
+          ['overview', 'html5'], ['installation', 'download'], ['fields-and-elements', 'shapes'],
+          ['rendering', 'chart-simple'], ['feed-options', 'filter'], ['loading-and-events', 'spinner'],
+          ['special-fields', 'star'], ['troubleshooting', 'wrench'], ['reference', 'book-bookmark'],
+        ]),
+        group('Feeds', 'feeds', [
+          ['instagram', 'instagram'], ['google-reviews', 'google'], ['tiktok', 'tiktok'], ['dribbble', 'dribbble'],
+        ]),
+        group('Core Concepts', 'core-concepts', [
+          ['feeds-and-syncing', 'arrows-spin'], ['posts-and-fields', 'database'], ['filtering', 'funnel'], ['plans', 'credit-card'],
+        ]),
+      ],
+    }),
+  ],
+});

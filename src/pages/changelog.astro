@@ -1,0 +1,124 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { authors } from '../changelog/authors';
+import { changelog, formatDate, getEntries } from '../changelog/entries';
+
+const entries = await Promise.all(
+  (await getEntries()).map(async (entry) => ({ ...entry, Content: (await render(entry)).Content })),
+);
+const headings = entries.map((entry) => ({ depth: 2, slug: entry.anchor, text: entry.data.title }));
+---
+
+<StarlightPage
+  frontmatter={{
+    ...changelog,
+    prev: false,
+    next: false,
+    head: [
+      {
+        tag: 'link',
+        attrs: { rel: 'alternate', type: 'application/rss+xml', title: 'FeedSpring Changelog', href: '/changelog/rss.xml' },
+      },
+    ],
+  }}
+  headings={headings}
+>
+  {
+    entries.map(({ data, anchor, Content }) => {
+      const author = authors[data.author];
+      return (
+        <article class="entry">
+          <p class="date">
+            <time datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date)}</time>
+          </p>
+          <h2 id={anchor}>
+            <a href={`#${anchor}`}>{data.title}</a>
+          </h2>
+          {data.image && <Image class="cover" src={data.image} alt="" width={960} />}
+          <Content />
+          <div class="author not-content">
+            <Image src={author.avatar} alt="" width={72} height={72} />
+            <div>
+              <strong>{author.name}</strong>
+              <span>{author.role}</span>
+            </div>
+          </div>
+        </article>
+      );
+    })
+  }
+</StarlightPage>
+
+<style>
+  .entry + .entry {
+    margin-top: 3rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--sl-color-hairline);
+  }
+  .date {
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+  }
+  h2 {
+    margin-top: 0.25rem;
+  }
+  h2 a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .cover {
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 0.75rem;
+  }
+  .author {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    font-size: var(--sl-text-sm);
+    line-height: 1.4;
+  }
+  .author :global(img) {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .author strong,
+  .author span {
+    display: block;
+  }
+  .author span {
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-xs);
+  }
+</style>
+
+<style is:global>
+  /* The changelog has no sidebar on desktop; mobile keeps it as the menu */
+  @media (min-width: 50rem) {
+    html:has(.entry)[data-has-sidebar] {
+      --sl-content-inline-start: 0rem;
+    }
+    html:has(.entry) .sidebar {
+      display: none;
+    }
+  }
+  @media (min-width: 72rem) {
+    html:has(.entry) .main-pane {
+      --sl-content-margin-inline: auto;
+      width: calc(100% - var(--sl-sidebar-width));
+    }
+  }
+  /* Without a sidebar the tabs must stay in the header */
+  @media (min-width: 50rem) and (max-width: 62rem) {
+    html:has(.entry) .header .tabs {
+      display: block;
+    }
+    html:has(.entry) .header .tabs a {
+      padding-inline: 0.625rem;
+    }
+  }
+</style>
