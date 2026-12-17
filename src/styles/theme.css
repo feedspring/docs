@@ -284,3 +284,12 @@ site-search > button[data-open-modal] > :is(span, kbd) {
 	width: 1rem;
 	height: 1rem;
 }
+
+/* Roomier table of contents: 32px rows, like the sidebar */
+.right-sidebar-panel h2 {
+	margin-bottom: 0.5rem;
+}
+.right-sidebar-panel starlight-toc a {
+	padding-block: 0.375rem;
+	line-height: 1.25rem;
+}

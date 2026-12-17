@@ -8,7 +8,12 @@ import { changelog, formatDate, getEntries } from '../changelog/entries';
 const entries = await Promise.all(
   (await getEntries()).map(async (entry) => ({ ...entry, Content: (await render(entry)).Content })),
 );
-const headings = entries.map((entry) => ({ depth: 2, slug: entry.anchor, text: entry.data.title }));
+// Entries are sorted by date, so years come out newest first
+const years = Object.entries(Object.groupBy(entries, ({ data }) => data.date.getUTCFullYear())).sort(([a], [b]) => +b - +a);
+const headings = years.flatMap(([year, list]) => [
+  { depth: 2, slug: `year-${year}`, text: year },
+  ...list!.map((entry) => ({ depth: 3, slug: entry.anchor, text: entry.data.title })),
+]);
 ---
 
 <StarlightPage
@@ -27,16 +32,19 @@ const headings = entries.map((entry) => ({ depth: 2, slug: entry.anchor, text: e
   headings={headings}
 >
   {
-    entries.map(({ data, anchor, Content }) => {
+    years.map(([year, list]) => (
+      <section class="year">
+        <h2 id={`year-${year}`}>{year}</h2>
+        {list!.map(({ data, anchor, Content }) => {
       const author = authors[data.author];
       return (
         <article class="entry">
           <p class="date">
             <time datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date)}</time>
           </p>
-          <h2 id={anchor}>
+          <h3 id={anchor}>
             <a href={`#${anchor}`}>{data.title}</a>
-          </h2>
+          </h3>
           {data.image && <Image class="cover" src={data.image} alt="" width={960} />}
           <Content />
           <div class="author not-content">
@@ -48,11 +56,22 @@ const headings = entries.map((entry) => ({ depth: 2, slug: entry.anchor, text: e
           </div>
         </article>
       );
-    })
+        })}
+      </section>
+    ))
   }
 </StarlightPage>
 
 <style>
+  .year + .year {
+    margin-top: 3rem;
+  }
+  .year > h2 {
+    margin-block: 0 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--sl-color-hairline);
+    color: var(--sl-color-gray-3);
+  }
   .entry + .entry {
     margin-top: 3rem;
     padding-top: 3rem;
@@ -62,10 +81,11 @@ const headings = entries.map((entry) => ({ depth: 2, slug: entry.anchor, text: e
     font-size: var(--sl-text-sm);
     color: var(--sl-color-gray-3);
   }
-  h2 {
+  h3 {
     margin-top: 0.25rem;
+    font-size: var(--sl-text-h2);
   }
-  h2 a {
+  h3 a {
     color: inherit;
     text-decoration: none;
   }
@@ -107,6 +127,19 @@ const headings = entries.map((entry) => ({ depth: 2, slug: entry.anchor, text: e
     }
     html:has(.entry) .sidebar {
       display: none;
+    }
+  }
+  /* Long titles stay on one line in the table of contents */
+  html:has(.entry) .right-sidebar-panel starlight-toc a span {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  /* Centre the feed while there is no right column */
+  @media (min-width: 50rem) and (max-width: 72rem) {
+    html:has(.entry) .main-frame .sl-container {
+      margin-inline: auto;
     }
   }
   @media (min-width: 72rem) {
