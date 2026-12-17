@@ -99,6 +99,7 @@ export default defineConfig({
         './src/styles/search.css',
       ],
       components: {
+        Footer: './src/components/Footer.astro',
         Header: './src/components/Header.astro',
         MobileMenuFooter: './src/components/MobileMenuFooter.astro',
         PageSidebar: './src/components/PageSidebar.astro',
