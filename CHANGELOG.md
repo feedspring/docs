@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.0](https://github.com/feedspring/docs/compare/v1.3.0...v1.4.0) (2026-12-17)
+
+
+### Features
+
+* **docs:** track page views, button clicks and searches with Web Traffic ([d204d8c](https://github.com/feedspring/docs/commit/d204d8c3cfb366443dd6d6dd0de1a9b5cde8f63f))
+
 ## [1.3.0](https://github.com/feedspring/docs/compare/v1.2.0...v1.3.0) (2026-12-17)
 
 
