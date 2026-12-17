@@ -40,6 +40,10 @@
 /recipes/skeleton-loaders /attributes/loading-and-events/ 301
 /introduction/recipes/skeleton-loaders /attributes/loading-and-events/ 301
 
+# Per-platform feed pages from an older structure, linked from www.feedspring.com blog posts
+/feedspring/feeds/:source/:platform /feeds/:source/ 301
+/introduction/feeds/:source/:platform /feeds/:source/ 301
+
 # Links with the older /feedspring prefix, still used on www.feedspring.com
 /feedspring/getting-started/faq-and-troubleshooting /attributes/troubleshooting/ 301
 /feedspring/getting-started/getting-started /getting-started/quickstart/ 301
