@@ -1,5 +1,19 @@
 # First match wins: keep specific rules above the /introduction splat.
 
+# Sections have no page of their own
+/graphql-api /graphql-api/overview/ 301
+/graphql-api/ /graphql-api/overview/ 301
+/attributes /attributes/overview/ 301
+/attributes/ /attributes/overview/ 301
+/getting-started /getting-started/quickstart/ 301
+/getting-started/ /getting-started/quickstart/ 301
+/build-with /getting-started/choose-your-setup/ 301
+/build-with/ /getting-started/choose-your-setup/ 301
+/feeds /#feeds 301
+/feeds/ /#feeds 301
+/core-concepts /#core-concepts 301
+/core-concepts/ /#core-concepts 301
+
 # Pages moved or removed earlier
 /delivery-methods/attributes-html /attributes/overview/ 301
 /introduction/delivery-methods/attributes-html /attributes/overview/ 301
