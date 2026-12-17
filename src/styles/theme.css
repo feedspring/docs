@@ -104,10 +104,7 @@ a {
 	}
 }
 
-/* Sidebar: no dividers, guide lines or uppercase */
-.page > nav .sidebar-pane {
-	border-inline-end: 0;
-}
+/* Sidebar: no guide lines or uppercase */
 .sidebar-content .group-label .large {
 	font-size: var(--sl-text-sm);
 	font-weight: 600;
