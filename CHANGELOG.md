@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/feedspring/docs/compare/v1.2.0...v1.3.0) (2026-12-17)
+
+
+### Features
+
+* **docs:** add a Raise issue button to docs pages ([a74cfc2](https://github.com/feedspring/docs/commit/a74cfc2ae3b9a24f42a98e72e69d77eb4d18894a))
+
 ## [1.2.0](https://github.com/feedspring/docs/compare/v1.1.0...v1.2.0) (2026-12-17)
 
 
