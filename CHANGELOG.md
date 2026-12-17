@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1](https://github.com/feedspring/docs/compare/v1.0.0...v1.0.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* **theme:** replace Britti Sans with Host Grotesk ([5fac77e](https://github.com/feedspring/docs/commit/5fac77e057a6e6457c6ac0c3a52222efdcf71b05))
+
 ## 1.0.0 (2026-12-17)
 
 
