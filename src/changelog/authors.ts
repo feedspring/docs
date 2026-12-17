@@ -1,7 +1,7 @@
-import illya from '../assets/changelog/author-illya-s.jpg';
+import ilya from '../assets/changelog/author-ilya-s.jpg';
 import tom from '../assets/changelog/author-tom-b.png';
 
 export const authors = {
-  'illya-s': { name: 'Illya S', role: 'Co-Founder, Technical', avatar: illya },
+  'ilya-s': { name: 'Ilya S', role: 'Co-Founder, Technical', avatar: ilya },
   'tom-b': { name: 'Tom B', role: 'Co-Founder, Product', avatar: tom },
 };
