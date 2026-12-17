@@ -1,6 +1,9 @@
 ---
 title: "Attributes Reference"
 description: Complete reference of every FeedSpring attribute, option and field. Written for developers and AI coding agents.
+head:
+  - tag: title
+    content: "Attributes Reference: Every Field & Option | FeedSpring"
 ---
 
 Complete reference of every attribute used by the FeedSpring attributes delivery method.

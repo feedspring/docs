@@ -1,6 +1,9 @@
 ---
 title: "TikTok"
 description: Display TikTok videos with thumbnails, inline playback, engagement counts and profile data.
+head:
+  - tag: title
+    content: "TikTok Feed Fields & GraphQL Query | FeedSpring"
 ---
 
 Use FeedSpring to display TikTok videos on your site, thumbnails, playable video, engagement counts, and profile information.

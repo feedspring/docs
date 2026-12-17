@@ -1,6 +1,9 @@
 ---
 title: "Google Reviews"
 description: Display Google Reviews with star ratings, reviewer details, and aggregate rating data.
+head:
+  - tag: title
+    content: "Google Reviews Feed Fields & GraphQL Query | FeedSpring"
 ---
 
 Use FeedSpring to display Google Reviews on your site, star ratings, reviewer information, and aggregate data like total review count and average rating.

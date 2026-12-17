@@ -1,0 +1,16 @@
+# Markdown and llms.txt copies of the docs are for AI tools.
+# Keep them out of search results so they don't compete with the HTML pages.
+/*.md
+  X-Robots-Tag: noindex
+
+/llms.txt
+  X-Robots-Tag: noindex
+
+/llms-full.txt
+  X-Robots-Tag: noindex
+
+/llms-small.txt
+  X-Robots-Tag: noindex
+
+/_llms-txt/*
+  X-Robots-Tag: noindex

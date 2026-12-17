@@ -1,6 +1,9 @@
 ---
 title: "Installation"
 description: Add the FeedSpring script for your feed source, find your Feed ID, and install on any platform.
+head:
+  - tag: title
+    content: "Install the Attributes Script | FeedSpring"
 ---
 
 Attributes need two things on the page: the script for your feed source, and your Feed ID.

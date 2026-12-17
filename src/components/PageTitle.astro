@@ -6,6 +6,11 @@ const section = sidebar.find(
 	(item) => item.type === 'group' && item.entries.some((link) => link.type === 'link' && link.isCurrent),
 );
 const markdownUrl = `/${id || 'index'}.md`;
+
+// Opens the page in an AI assistant, ready for questions about it
+const prompt = encodeURIComponent(
+	`Read ${new URL(markdownUrl, Astro.site)} from the FeedSpring docs, then help me with what I'm building. Ask me which platform and feed source I use if you need to.`,
+);
 ---
 
 {section && <p class="section" data-pagefind-ignore>{section.label}</p>}
@@ -22,6 +27,8 @@ const markdownUrl = `/${id || 'index'}.md`;
 			<div class="menu">
 				<a href={markdownUrl}>View as Markdown</a>
 				<a href="/llms.txt">llms.txt</a>
+				<a href={`https://claude.ai/new?q=${prompt}`} target="_blank" rel="noopener">Open in Claude ↗</a>
+				<a href={`https://chatgpt.com/?q=${prompt}`} target="_blank" rel="noopener">Open in ChatGPT ↗</a>
 			</div>
 		</details>
 	</div>

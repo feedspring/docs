@@ -1,6 +1,9 @@
 ---
 title: "Limits & Caching"
 description: Request size and complexity limits, plan view allowances, and how to cache feed responses.
+head:
+  - tag: title
+    content: "GraphQL API Limits & Caching | FeedSpring"
 ---
 
 ## Request limits

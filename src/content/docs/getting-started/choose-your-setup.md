@@ -1,6 +1,9 @@
 ---
 title: "Choose your setup"
 description: "Pick the best way to add FeedSpring to your site: pre-made components, attributes, or the GraphQL API."
+head:
+  - tag: title
+    content: "Choose Your Setup: Components, Attributes or API | FeedSpring"
 ---
 
 FeedSpring gives you three ways to put a feed on a site. They all use the same feed data, so you can switch later without reconnecting anything.

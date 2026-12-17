@@ -33,6 +33,10 @@
 .cards li:has(> a[href='/build-with/react-nextjs/']) {
 	--icon: url('simple-icons/icons/react.svg');
 }
+.sidebar-content a[data-icon='sparkles'],
+.cards li:has(> a[href='/build-with/ai-agents/']) {
+	--icon: url('lucide-static/icons/sparkles.svg');
+}
 .sidebar-content a[data-icon='instagram'],
 .cards li:has(> a[href='/feeds/instagram/']) {
 	--icon: url('simple-icons/icons/instagram.svg');

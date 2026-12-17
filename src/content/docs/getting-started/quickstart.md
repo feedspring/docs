@@ -1,6 +1,9 @@
 ---
 title: "Quickstart"
 description: Get a live FeedSpring feed on your site in under two minutes using HTML attributes.
+head:
+  - tag: title
+    content: "Quickstart: Add a Live Social Feed in Minutes | FeedSpring"
 ---
 
 Get a live FeedSpring feed on your site in under 2 minutes.

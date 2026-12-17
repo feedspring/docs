@@ -1,6 +1,9 @@
 ---
 title: "Filtering"
 description: Filter which content a feed contains in the FeedSpring dashboard, for every delivery method at once.
+head:
+  - tag: title
+    content: "Filter Feeds by Rating & Keyword | FeedSpring"
 ---
 
 Filtering decides which content a feed contains. Because it happens in the FeedSpring dashboard, a filter applies everywhere the feed is used.

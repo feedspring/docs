@@ -1,6 +1,9 @@
 ---
 title: "Special Fields"
 description: "Fields that do more than insert a value: background images, timestamp formatting, star ratings, verified badges and tags."
+head:
+  - tag: title
+    content: "Star Ratings, Timestamps & Special Fields | FeedSpring"
 ---
 
 Most fields insert a value into an element. The fields on this page behave differently.

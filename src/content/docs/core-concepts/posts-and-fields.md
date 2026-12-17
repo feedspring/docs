@@ -1,6 +1,9 @@
 ---
 title: "Posts & Fields"
 description: How FeedSpring structures feed data into posts and fields, and why that structure is the same across every delivery method.
+head:
+  - tag: title
+    content: "Posts, Profiles & Fields Explained | FeedSpring"
 ---
 
 Every FeedSpring feed is made up of posts and fields.
