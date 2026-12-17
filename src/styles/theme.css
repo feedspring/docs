@@ -1,23 +1,10 @@
 /* FeedSpring theme, based on the brand of www.feedspring.com */
 
-@font-face {
-	font-family: 'Britti Sans';
-	src: url('../assets/fonts/britti-sans-medium.otf') format('opentype');
-	font-weight: 500;
-	font-display: swap;
-}
-@font-face {
-	font-family: 'Britti Sans';
-	src: url('../assets/fonts/britti-sans-semibold.otf') format('opentype');
-	font-weight: 600;
-	font-display: swap;
-}
-
 /* Dark theme */
 :root {
 	--sl-font: 'Inter Variable';
 	--sl-font-mono: 'Paper Mono Variable';
-	--fs-font-heading: 'Britti Sans', 'Inter Variable', sans-serif;
+	--fs-font-heading: 'Host Grotesk Variable', 'Inter Variable', sans-serif;
 
 	--sl-content-width: 48rem;
 	--sl-sidebar-width: 18rem;

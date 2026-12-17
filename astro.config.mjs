@@ -91,6 +91,7 @@ export default defineConfig({
       customCss: [
         '@fontsource-variable/inter',
         '@fontsource-variable/paper-mono',
+        '@fontsource-variable/host-grotesk',
         './src/styles/theme.css',
         './src/styles/icons.css',
         './src/styles/search.css',
