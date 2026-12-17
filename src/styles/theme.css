@@ -1,0 +1,295 @@
+/* FeedSpring theme, based on the brand of www.feedspring.com */
+
+@font-face {
+	font-family: 'Britti Sans';
+	src: url('../assets/fonts/britti-sans-medium.otf') format('opentype');
+	font-weight: 500;
+	font-display: swap;
+}
+@font-face {
+	font-family: 'Britti Sans';
+	src: url('../assets/fonts/britti-sans-semibold.otf') format('opentype');
+	font-weight: 600;
+	font-display: swap;
+}
+
+/* Dark theme */
+:root {
+	--sl-font: 'Inter Variable';
+	--sl-font-mono: 'Paper Mono Variable';
+	--fs-font-heading: 'Britti Sans', 'Inter Variable', sans-serif;
+
+	--sl-content-width: 48rem;
+	--sl-sidebar-width: 18rem;
+	--sl-nav-height: 3.5rem;
+
+	--sl-color-accent-low: #111c4e;
+	--sl-color-accent: #2f57fc;
+	--sl-color-accent-high: #b9c8ff;
+
+	--sl-color-white: #ffffff;
+	--sl-color-gray-1: #ececf1;
+	--sl-color-gray-2: #cdcdd6;
+	--sl-color-gray-3: #9c9da6;
+	--sl-color-gray-4: #595967;
+	--sl-color-gray-5: #33333f;
+	--sl-color-gray-6: #16161f;
+	--sl-color-black: #09090f;
+
+	--sl-color-bg-nav: var(--sl-color-black);
+	--sl-color-bg-sidebar: var(--sl-color-black);
+	--sl-color-hairline: #23232e;
+	--sl-color-hairline-light: #23232e;
+	/* Header and sidebar borders */
+	--sl-color-hairline-shade: #23232e;
+	--fs-glow: #0f1638;
+}
+
+:root[data-theme='light'] {
+	--sl-color-accent-low: #e8edff;
+	--sl-color-accent: #0335fc;
+	--sl-color-accent-high: #0a2bb8;
+
+	--sl-color-white: #050414;
+	--sl-color-gray-1: #26262e;
+	--sl-color-gray-2: #3c3c47;
+	--sl-color-gray-3: #595967;
+	--sl-color-gray-4: #797986;
+	--sl-color-gray-5: #cdcdd1;
+	--sl-color-gray-6: #f1f2f5;
+	--sl-color-gray-7: #f7f8fa;
+	--sl-color-black: #ffffff;
+
+	--sl-color-hairline: #e8e8e8;
+	--sl-color-hairline-light: #e8e8e8;
+	--sl-color-hairline-shade: var(--sl-color-gray-6);
+	--fs-glow: #f1f6f8;
+}
+
+/* Soft brand gradient behind the top of the page */
+.main-frame {
+	background: linear-gradient(180deg, var(--fs-glow), transparent 22rem);
+}
+.content-panel + .content-panel {
+	border-top: 0;
+}
+
+/* Headings */
+h1#_top,
+.sl-markdown-content :is(h2, h3, h4),
+.right-sidebar h2,
+.pagination-links .link-title {
+	font-family: var(--fs-font-heading);
+	font-weight: 500;
+	letter-spacing: -0.02em;
+}
+
+.sl-markdown-content a {
+	text-underline-offset: 0.2em;
+	text-decoration-thickness: 1px;
+}
+
+/* Link hovers ease in and out */
+:root {
+	--fs-hover-transition: 300ms ease;
+}
+a {
+	transition:
+		color var(--fs-hover-transition),
+		background-color var(--fs-hover-transition),
+		border-color var(--fs-hover-transition),
+		text-decoration-color var(--fs-hover-transition),
+		opacity var(--fs-hover-transition);
+}
+@media (prefers-reduced-motion: reduce) {
+	:root {
+		--fs-hover-transition: 0s;
+	}
+}
+
+/* Sidebar: no guide lines or uppercase */
+.sidebar-content .group-label .large {
+	font-size: var(--sl-text-sm);
+	font-weight: 600;
+	color: var(--sl-color-white);
+}
+.sidebar-content summary {
+	pointer-events: none;
+}
+.sidebar-content summary .caret {
+	display: none;
+}
+.sidebar-content ul ul li {
+	margin-inline-start: 0;
+	padding-inline-start: 0;
+	border-inline-start: 0;
+}
+.sidebar-content a {
+	border-radius: 0.5rem;
+}
+.sidebar-content a[aria-current='page'],
+.sidebar-content a[aria-current='page']:is(:hover, :focus-visible) {
+	background-color: var(--sl-color-accent-low);
+	color: var(--sl-color-text-accent);
+}
+
+/* Table of contents: small, with a thin marker on the current section */
+.right-sidebar-container .right-sidebar {
+	border-inline-start: 0;
+}
+.right-sidebar-panel h2 {
+	font-family: var(--sl-font);
+	font-size: var(--sl-text-xs);
+	font-weight: 600;
+	letter-spacing: 0;
+}
+starlight-toc ul {
+	border-inline-start: 1px solid var(--sl-color-hairline);
+}
+starlight-toc ul ul {
+	border-inline-start: 0;
+}
+starlight-toc a {
+	margin-inline-start: -1px;
+	border-inline-start: 1px solid transparent;
+	border-radius: 0;
+}
+starlight-toc a[aria-current='true'] {
+	border-inline-start-color: var(--sl-color-text-accent);
+}
+
+/* Translucent header */
+.page > header.header {
+	background-color: color-mix(in srgb, var(--sl-color-bg-nav) 75%, transparent);
+	backdrop-filter: blur(12px) saturate(1.6);
+}
+
+/* The text follows the title without a second block of padding */
+.content-panel + .content-panel {
+	padding-top: 0;
+}
+
+/* Search: a round icon button next to the other header actions */
+site-search > button[data-open-modal] {
+	justify-content: center;
+	width: 2.25rem;
+	height: 2.25rem;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: var(--sl-color-gray-6);
+	font-size: var(--sl-text-base);
+}
+site-search > button[data-open-modal] > :is(span, kbd) {
+	display: none;
+}
+
+/* Inline code */
+.sl-markdown-content :not(pre) > code {
+	border-radius: 0.3rem;
+	background: var(--sl-color-gray-6);
+}
+
+/* Tables: horizontal rules only. Starlight makes tables scrollable blocks, so an outer box would not fit them */
+.sl-markdown-content table:not(:where(.not-content *)) :is(th, td) {
+	padding: 0.625rem 1rem;
+	border-bottom: 1px solid var(--sl-color-hairline);
+}
+.sl-markdown-content table:not(:where(.not-content *)) :is(th, td):first-child {
+	padding-inline-start: 0;
+}
+.sl-markdown-content table:not(:where(.not-content *)) thead th {
+	font-size: var(--sl-text-xs);
+	font-weight: 600;
+	color: var(--sl-color-gray-3);
+	border-bottom-color: var(--sl-color-gray-5);
+}
+
+/* Callouts: the icon beside the text. The type stays in the aside's aria-label */
+.starlight-aside {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	column-gap: 0.75rem;
+	padding: 0.875rem 1rem;
+	border: 1px solid color-mix(in srgb, var(--sl-color-asides-border) 25%, transparent);
+	border-radius: 0.75rem;
+	background-color: color-mix(in srgb, var(--sl-color-asides-border) 7%, transparent);
+	font-size: var(--sl-text-sm);
+}
+.starlight-aside__title {
+	align-self: start;
+	gap: 0;
+	font-size: 0;
+	line-height: 0;
+}
+.starlight-aside__title svg {
+	width: 1.125rem;
+	height: 1.125rem;
+	margin-top: 0.2rem;
+}
+.starlight-aside__content {
+	margin-top: 0;
+}
+
+.pagination-links a {
+	border-radius: 0.75rem;
+	box-shadow: none;
+}
+
+/* Cross-document page transitions, where the browser supports them */
+@media (prefers-reduced-motion: no-preference) {
+	@view-transition {
+		navigation: auto;
+	}
+}
+
+/* Code inside headings reads as part of the heading */
+.sl-markdown-content :is(h2, h3, h4) code {
+	padding: 0;
+	background: none;
+	font-size: 0.85em;
+}
+
+/* Roomier sidebar: 32px items, 2px between them, 24px between groups */
+.sidebar-content a {
+	padding-block: 0.3125rem;
+	line-height: 1.375rem;
+}
+.sidebar-content ul ul li + li {
+	margin-top: 0.125rem;
+}
+.sidebar-content ul.top-level > li + li {
+	margin-top: 1.5rem;
+}
+.sidebar-content summary {
+	margin-bottom: 0.375rem;
+}
+
+/* Social links in the sidebar and the mobile menu: muted, like the menu icons */
+.sidebar-content .social a {
+	margin: 0;
+	display: grid;
+	place-items: center;
+	width: 2rem;
+	height: 2rem;
+	padding: 0;
+	border-radius: 0.5rem;
+	color: var(--sl-color-gray-3);
+}
+.sidebar-content .social a:hover {
+	background: var(--sl-color-gray-6);
+	color: var(--sl-color-white);
+}
+.sidebar-content .social svg {
+	width: 1rem;
+	height: 1rem;
+}
+
+/* Roomier table of contents: 32px rows, like the sidebar */
+.right-sidebar-panel h2 {
+	margin-bottom: 0.5rem;
+}
+.right-sidebar-panel starlight-toc a {
+	padding-block: 0.375rem;
+	line-height: 1.25rem;
+}

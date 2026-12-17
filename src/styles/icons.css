@@ -1,0 +1,134 @@
+/* Interface icons: Lucide (ISC). Brand logos: Simple Icons (CC0). */
+
+.sidebar-content a[data-icon] {
+	display: flex;
+	justify-content: flex-start;
+	align-items: center;
+	gap: 0.75rem;
+}
+.sidebar-content a[data-icon]::before {
+	content: '';
+	flex: none;
+	width: 1rem;
+	height: 1rem;
+	background-color: var(--sl-color-gray-3);
+	mask: var(--icon, none) center / contain no-repeat;
+}
+.sidebar-content a[aria-current='page']::before {
+	background-color: currentColor;
+}
+.sidebar-content a[data-icon='none']::before {
+	background-color: transparent;
+}
+
+.sidebar-content a[data-icon='webflow'],
+.cards li:has(> a[href='/build-with/webflow/']) {
+	--icon: url('simple-icons/icons/webflow.svg');
+}
+.sidebar-content a[data-icon='framer'],
+.cards li:has(> a[href='/build-with/framer/']) {
+	--icon: url('simple-icons/icons/framer.svg');
+}
+.sidebar-content a[data-icon='react'],
+.cards li:has(> a[href='/build-with/react-nextjs/']) {
+	--icon: url('simple-icons/icons/react.svg');
+}
+.sidebar-content a[data-icon='sparkles'],
+.cards li:has(> a[href='/build-with/ai-agents/']) {
+	--icon: url('lucide-static/icons/sparkles.svg');
+}
+.sidebar-content a[data-icon='instagram'],
+.cards li:has(> a[href='/feeds/instagram/']) {
+	--icon: url('simple-icons/icons/instagram.svg');
+}
+.sidebar-content a[data-icon='google'],
+.cards li:has(> a[href='/feeds/google-reviews/']) {
+	--icon: url('simple-icons/icons/google.svg');
+}
+.sidebar-content a[data-icon='tiktok'],
+.cards li:has(> a[href='/feeds/tiktok/']) {
+	--icon: url('simple-icons/icons/tiktok.svg');
+}
+.sidebar-content a[data-icon='dribbble'],
+.cards li:has(> a[href='/feeds/dribbble/']) {
+	--icon: url('simple-icons/icons/dribbble.svg');
+}
+.sidebar-content a[data-icon='hand'] {
+	--icon: url('lucide-static/icons/hand.svg');
+}
+.sidebar-content a[data-icon='signs-post'] {
+	--icon: url('lucide-static/icons/signpost.svg');
+}
+.sidebar-content a[data-icon='book'],
+.cards li:has(> a[href='/getting-started/quickstart/']) {
+	--icon: url('lucide-static/icons/rocket.svg');
+}
+.sidebar-content a[data-icon='code'],
+.cards li:has(> a[href='/graphql-api/overview/']) {
+	--icon: url('lucide-static/icons/braces.svg');
+}
+.sidebar-content a[data-icon='bolt'] {
+	--icon: url('lucide-static/icons/zap.svg');
+}
+.sidebar-content a[data-icon='magnifying-glass'] {
+	--icon: url('lucide-static/icons/search.svg');
+}
+.sidebar-content a[data-icon='image'] {
+	--icon: url('lucide-static/icons/image.svg');
+}
+.sidebar-content a[data-icon='lock'] {
+	--icon: url('lucide-static/icons/lock.svg');
+}
+.sidebar-content a[data-icon='triangle-exclamation'] {
+	--icon: url('lucide-static/icons/triangle-alert.svg');
+}
+.sidebar-content a[data-icon='gauge'] {
+	--icon: url('lucide-static/icons/gauge.svg');
+}
+.sidebar-content a[data-icon='sitemap'] {
+	--icon: url('lucide-static/icons/network.svg');
+}
+.sidebar-content a[data-icon='html5'],
+.cards li:has(> a[href='/attributes/overview/']) {
+	--icon: url('lucide-static/icons/code-xml.svg');
+}
+.sidebar-content a[data-icon='download'] {
+	--icon: url('lucide-static/icons/download.svg');
+}
+.sidebar-content a[data-icon='shapes'] {
+	--icon: url('lucide-static/icons/shapes.svg');
+}
+.sidebar-content a[data-icon='chart-simple'] {
+	--icon: url('lucide-static/icons/layout-grid.svg');
+}
+.sidebar-content a[data-icon='filter'] {
+	--icon: url('lucide-static/icons/sliders-horizontal.svg');
+}
+.sidebar-content a[data-icon='spinner'] {
+	--icon: url('lucide-static/icons/loader.svg');
+}
+.sidebar-content a[data-icon='star'] {
+	--icon: url('lucide-static/icons/sparkles.svg');
+}
+.sidebar-content a[data-icon='wrench'] {
+	--icon: url('lucide-static/icons/wrench.svg');
+}
+.sidebar-content a[data-icon='book-bookmark'] {
+	--icon: url('lucide-static/icons/book-open.svg');
+}
+.sidebar-content a[data-icon='arrows-spin'],
+.cards li:has(> a[href='/core-concepts/feeds-and-syncing/']) {
+	--icon: url('lucide-static/icons/refresh-cw.svg');
+}
+.sidebar-content a[data-icon='database'],
+.cards li:has(> a[href='/core-concepts/posts-and-fields/']) {
+	--icon: url('lucide-static/icons/database.svg');
+}
+.sidebar-content a[data-icon='credit-card'],
+.cards li:has(> a[href='/core-concepts/plans/']) {
+	--icon: url('lucide-static/icons/credit-card.svg');
+}
+.sidebar-content a[data-icon='funnel'],
+.cards li:has(> a[href='/core-concepts/filtering/']) {
+	--icon: url('lucide-static/icons/funnel.svg');
+}

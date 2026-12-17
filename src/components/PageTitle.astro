@@ -1,0 +1,164 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+
+const { sidebar, entry, id } = Astro.locals.starlightRoute;
+const section = sidebar.find(
+	(item) => item.type === 'group' && item.entries.some((link) => link.type === 'link' && link.isCurrent),
+);
+const markdownUrl = `/${id || 'index'}.md`;
+
+// Opens the page in an AI assistant, ready for questions about it
+const prompt = encodeURIComponent(
+	`Read ${new URL(markdownUrl, Astro.site)} from the FeedSpring docs, then help me with what I'm building. Ask me which platform and feed source I use if you need to.`,
+);
+---
+
+{section && <p class="section" data-pagefind-ignore>{section.label}</p>}
+
+<div class="title-row">
+	<h1 id="_top">{entry.data.title}</h1>
+
+	<div class="actions" data-pagefind-ignore>
+		<copy-page data-url={markdownUrl}>
+			<button type="button" aria-live="polite">Copy page</button>
+		</copy-page>
+		<details>
+			<summary aria-label="More actions"><Icon name="down-caret" /></summary>
+			<div class="menu">
+				<a href={markdownUrl}>View as Markdown</a>
+				<a href="/llms.txt">llms.txt</a>
+				<a href={`https://claude.ai/new?q=${prompt}`} target="_blank" rel="noopener">Open in Claude ↗</a>
+				<a href={`https://chatgpt.com/?q=${prompt}`} target="_blank" rel="noopener">Open in ChatGPT ↗</a>
+			</div>
+		</details>
+	</div>
+</div>
+
+{entry.data.description && <p class="description">{entry.data.description}</p>}
+
+<script>
+	class CopyPage extends HTMLElement {
+		connectedCallback() {
+			const button = this.querySelector('button')!;
+			button.addEventListener('click', async () => {
+				const text = fetch(this.dataset.url!).then(async (response) => {
+					if (!response.ok) throw new Error(response.statusText);
+					return new Blob([await response.text()], { type: 'text/plain' });
+				});
+				try {
+					// Passing a promise keeps Safari's user-gesture permission
+					await navigator.clipboard.write([new ClipboardItem({ 'text/plain': text })]);
+					button.textContent = 'Copied';
+				} catch {
+					button.textContent = 'Copy failed';
+				}
+				setTimeout(() => (button.textContent = 'Copy page'), 2000);
+			});
+		}
+	}
+	customElements.define('copy-page', CopyPage);
+
+	// Close the actions menu on outside click and Escape
+	const closeMenus = (target?: EventTarget | null) =>
+		document.querySelectorAll<HTMLDetailsElement>('.title-row details[open]').forEach((menu) => {
+			if (!target || !menu.contains(target as Node)) menu.open = false;
+		});
+	document.addEventListener('click', (event) => closeMenus(event.target));
+	document.addEventListener('keydown', (event) => event.key === 'Escape' && closeMenus());
+</script>
+
+<style>
+	.section {
+		margin-bottom: 0.375rem;
+		font-size: var(--sl-text-sm);
+		font-weight: 500;
+		color: var(--sl-color-text-accent);
+	}
+	.title-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem 1.5rem;
+		margin-top: 0;
+	}
+	h1 {
+		margin-top: 0;
+		font-size: var(--sl-text-h1);
+		line-height: var(--sl-line-height-headings);
+		color: var(--sl-color-white);
+	}
+	.description {
+		margin-top: 0.5rem;
+		font-size: var(--sl-text-lg);
+		color: var(--sl-color-gray-3);
+	}
+	.actions {
+		display: flex;
+		margin-top: 0;
+		font-size: var(--sl-text-xs);
+	}
+	button,
+	summary {
+		display: flex;
+		align-items: center;
+		height: 2rem;
+		margin-top: 0;
+		border: 1px solid var(--sl-color-hairline);
+		background: var(--sl-color-black);
+		color: var(--sl-color-gray-2);
+		font: inherit;
+		cursor: pointer;
+	}
+	button {
+		padding-inline: 0.75rem;
+		border-radius: 0.5rem 0 0 0.5rem;
+	}
+	details {
+		position: relative;
+		margin-top: 0;
+	}
+	summary {
+		padding-inline: 0.5rem;
+		border-inline-start: 0;
+		border-radius: 0 0.5rem 0.5rem 0;
+		list-style: none;
+	}
+	summary::-webkit-details-marker {
+		display: none;
+	}
+	button:hover,
+	summary:hover {
+		background: var(--sl-color-gray-6);
+		color: var(--sl-color-white);
+	}
+	.menu {
+		position: absolute;
+		inset-inline-start: 0;
+		z-index: 2;
+		min-width: 11rem;
+		margin-top: 0.375rem;
+		padding: 0.25rem;
+		border: 1px solid var(--sl-color-hairline);
+		border-radius: 0.75rem;
+		background: var(--sl-color-black);
+		box-shadow: var(--sl-shadow-md);
+	}
+	.menu a {
+		display: block;
+		margin-top: 0;
+		padding: 0.375rem 0.625rem;
+		border-radius: 0.5rem;
+		text-decoration: none;
+		color: var(--sl-color-gray-2);
+	}
+	.menu a:hover {
+		background: var(--sl-color-gray-6);
+		color: var(--sl-color-white);
+	}
+	@media (min-width: 50rem) {
+		.menu {
+			inset-inline: auto 0;
+		}
+	}
+</style>

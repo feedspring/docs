@@ -1,0 +1,38 @@
+---
+import Default from '@astrojs/starlight/components/PageSidebar.astro';
+import Banner from './Banner.astro';
+
+const { toc } = Astro.locals.starlightRoute;
+---
+
+<div class="page-sidebar">
+	<div class="toc"><Default><slot /></Default></div>
+	{toc && <div class="promo print:hidden"><Banner /></div>}
+</div>
+
+<style>
+	.promo {
+		display: none;
+	}
+	@media (min-width: 72rem) {
+		/* The table of contents scrolls, the banner stays at the bottom */
+		.page-sidebar {
+			display: flex;
+			flex-direction: column;
+			height: 100%;
+		}
+		.toc {
+			flex: 1;
+			min-height: 0;
+			overflow-y: auto;
+			scrollbar-width: none;
+		}
+	}
+	@media (min-width: 72rem) and (min-height: 47.5rem) {
+		.promo {
+			display: block;
+			flex: none;
+			padding: 1rem;
+		}
+	}
+</style>

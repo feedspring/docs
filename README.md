@@ -1,43 +1,49 @@
+# FeedSpring Docs
+
+Source of [docs.feedspring.com](https://docs.feedspring.com), built with [Astro Starlight](https://starlight.astro.build).
+
+## Development
+
+```sh
+pnpm install
+pnpm dev      # local preview
+pnpm build    # production build, fails on broken internal links
+pnpm preview  # serve the build
+```
+
+- Pages live in `src/content/docs/`.
+- The sidebar is configured in `astro.config.mjs`.
+- Header tabs are in `src/navigation.ts`; `src/routeData.ts` picks the sidebar for each tab.
+- Redirects are in `public/_redirects`.
+
+## Changelog
+
+Add a file to `src/content/changelog/` named `YYYY-MM-DD-short-title.md`:
+
+```md
 ---
-description: FeedSpring is a social feed platform that separates data from display — you own the design, we handle the data.
-icon: hand-wave
+title: "Short title"
+date: 2026-12-17
+author: tom-b # see src/changelog/authors.ts
+image: ../../assets/changelog/short-title.png # optional
 ---
 
-# Introduction
+What changed.
+```
 
-**FeedSpring is a social feed platform that separates data from display.**
+The changelog is also published as `/changelog/rss.xml`, `/changelog.json` (JSON Feed) and `/changelog.md`.
 
-Connect a source like [Instagram](feeds/instagram.md), [Google Reviews](feeds/google-reviews.md), [TikTok](feeds/tiktok.md), or [Dribbble](feeds/dribbble.md), and FeedSpring handles the fetching, storing, syncing, and refreshing. You handle the design.
+## Deployment
 
-Unlike traditional feed widgets, FeedSpring doesn't force a fixed UI. Instead, you choose the method that fits your stack — [pre-made Framer components](build-with/framer.md), [Attributes](attributes/overview.md), or the [GraphQL API](graphql-api/overview.md) — and render feeds any way you want.
+Releases are managed by [release-please](https://github.com/googleapis/release-please), so commits follow [Conventional Commits](https://www.conventionalcommits.org).
 
-The same feed powers every platform and rendering system.
+1. Merging into `main` opens or updates a release pull request. The site does not change yet.
+2. Merging the release pull request publishes a GitHub release and deploys to Cloudflare Pages.
 
-<figure><img src=".gitbook/assets/main-cta.png" alt=""><figcaption></figcaption></figure>
+To redeploy `main`, run the **Release** workflow manually. Pull requests are only built, not deployed.
 
-### What this documentation covers
+One-time setup:
 
-* **Build with** — step-by-step guides for [Webflow](build-with/webflow.md), [Framer](build-with/framer.md), and [React & Next.js](build-with/react-nextjs.md).
-* **[GraphQL API](graphql-api/overview.md)** — fetch any feed as structured data.
-* **[Attributes](attributes/overview.md)** — build a feed into any HTML page.
-* **Feeds** — fields and queries for [Instagram](feeds/instagram.md), [Google Reviews](feeds/google-reviews.md), [TikTok](feeds/tiktok.md) and [Dribbble](feeds/dribbble.md).
-* **Core concepts** — how [feeds sync](core-concepts/feeds-and-syncing.md), how [fields work](core-concepts/posts-and-fields.md), [filtering](core-concepts/filtering.md), and [plans](core-concepts/plans.md).
-
-### Where to start
-
-* Not sure which method to use? See [Choose your setup](getting-started/choose-your-setup.md).
-* Want a live feed now? Follow the [Quickstart](getting-started/quickstart.md) to get one in under two minutes.
-* Building in **Webflow**? See [Webflow](build-with/webflow.md).
-* Building in **Framer**? See [Framer](build-with/framer.md).
-* Building a **React or Next.js app**? See [React & Next.js](build-with/react-nextjs.md).
-* Want **raw data**? See the [GraphQL API](graphql-api/overview.md).
-
-If you are an **AI coding agent** or using Claude, Cursor, or v0, the [Attributes Reference](attributes/reference.md) and the [GraphQL Schema Reference](graphql-api/schema-reference.md) are the complete specs.
-
-### Support & Feedback <a href="#support-and-feedback" id="support-and-feedback"></a>
-
-If you have any questions, feedback or would like to just say hi, you can get through to us via the following channels:
-
-* [Our Discord community](https://discord.gg/B7p7Qzb6Br)
-* Email us at hello@feedspring.com
-* [Twitter](https://x.com/feedspring_), [Quillow](https://quillow.co/feedspring) or [LinkedIn](https://www.linkedin.com/company/feedspring/).
+- Cloudflare Pages project (Direct Upload): `pnpm dlx wrangler pages project create feedspring-docs --production-branch=main`
+- Repository secrets: `CLOUDFLARE_API_TOKEN` (Cloudflare Pages: Edit) and `CLOUDFLARE_ACCOUNT_ID`
+- Settings → Actions → General: allow GitHub Actions to create and approve pull requests
