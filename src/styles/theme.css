@@ -356,3 +356,14 @@ starlight-tabs:has(.expressive-code) .expressive-code .frame pre {
 	border: 0;
 	border-radius: 0;
 }
+/* Notes next to the code get the same side padding and a divider */
+starlight-tabs:has(.expressive-code) [role='tabpanel'] > * {
+	margin-block: 0;
+}
+starlight-tabs:has(.expressive-code) [role='tabpanel'] > :not(.expressive-code) {
+	padding: 0.75rem 1rem;
+}
+starlight-tabs:has(.expressive-code) [role='tabpanel'] > :not(.expressive-code) + .expressive-code,
+starlight-tabs:has(.expressive-code) [role='tabpanel'] > .expressive-code + * {
+	border-top: 1px solid var(--sl-color-hairline);
+}
