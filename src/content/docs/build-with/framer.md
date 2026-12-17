@@ -1,6 +1,9 @@
 ---
 title: "Framer"
 description: Copy a FeedSpring component into Framer and control it entirely through property controls.
+head:
+  - tag: title
+    content: "Framer Social Feed Components | FeedSpring"
 ---
 
 Framer runs React components natively, and FeedSpring components are standard React components. That means the full library of pre-made FeedSpring layouts works inside Framer, with every setting exposed as a property control — no code required.

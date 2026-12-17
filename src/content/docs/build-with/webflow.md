@@ -1,6 +1,9 @@
 ---
 title: "Webflow"
 description: Build FeedSpring feeds visually in the Webflow Designer using custom attributes and pre-made components.
+head:
+  - tag: title
+    content: "Webflow Social Feeds with Custom Attributes | FeedSpring"
 ---
 
 Webflow is a first-class FeedSpring integration. Feeds are built using the Attributes system, added visually in the Webflow Designer — no code editor required. Add the script once, then apply `feedspring` and `feed-field` attributes to elements through the Designer's settings panel.

@@ -3,6 +3,9 @@ title: "GraphQL API"
 sidebar:
   label: "Overview"
 description: Fetch any FeedSpring feed as structured data with GraphQL, and render it in any website, app or backend.
+head:
+  - tag: title
+    content: "GraphQL API for Social Feed Data | FeedSpring"
 ---
 
 The API currently supports Instagram, TikTok, Dribbble, and Google Reviews feeds. Each source has its own strongly typed response, and you request only the fields your application needs.

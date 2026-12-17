@@ -1,6 +1,9 @@
 ---
 title: "Querying Feeds"
 description: "How the feed query works: feed types, inline fragments, collections under nodes, nullability and item limits."
+head:
+  - tag: title
+    content: "Querying Feeds with GraphQL | FeedSpring API"
 ---
 
 Every request uses the same `feed` query. What comes back depends on the source connected to the Feed ID.

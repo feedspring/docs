@@ -1,6 +1,9 @@
 ---
 title: "Rendering"
-description: Static and dynamic rendering, combined layouts, and how rendered posts appear.
+description: "Static and dynamic rendering with FeedSpring attributes: repeating post templates, combined layouts and how rendered posts appear."
+head:
+  - tag: title
+    content: "Static vs Dynamic Feed Rendering | FeedSpring Attributes"
 ---
 
 How FeedSpring turns your post templates into rendered posts: the two rendering modes, combining them in one layout, and how rendered posts appear.

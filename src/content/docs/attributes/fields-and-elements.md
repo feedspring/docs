@@ -1,6 +1,9 @@
 ---
 title: "Fields & Elements"
 description: "The feedspring and feed-field attributes in detail: wrappers, post templates, element types, and post versus profile fields."
+head:
+  - tag: title
+    content: "Feed Fields & Elements | FeedSpring Attributes"
 ---
 
 ## `feedspring="YOUR-FEED-ID"`, the feed wrapper

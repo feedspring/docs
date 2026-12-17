@@ -1,6 +1,9 @@
 ---
 title: "Instagram"
 description: Display Instagram posts, captions, engagement data and profile information on your site.
+head:
+  - tag: title
+    content: "Instagram Feed Fields & GraphQL Query | FeedSpring"
 ---
 
 Use FeedSpring to display Instagram content on your site, posts, captions, engagement data, and profile information, available as structured data across every delivery method.

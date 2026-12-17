@@ -1,6 +1,9 @@
 ---
 title: "Images"
 description: Request resized, reformatted and responsive images from any FeedSpring image field.
+head:
+  - tag: title
+    content: "Resize & Format Feed Images | FeedSpring GraphQL API"
 ---
 
 Image fields do not expose third-party source URLs directly. Instead, request a delivery URL using the `url` field:

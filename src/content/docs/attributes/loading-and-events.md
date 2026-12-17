@@ -1,6 +1,9 @@
 ---
 title: "Loading & Events"
 description: Show a placeholder while a feed loads, run code when it has rendered, and keep Webflow Interactions working.
+head:
+  - tag: title
+    content: "Feed Loading States & Events | FeedSpring Attributes"
 ---
 
 ## Loading placeholder

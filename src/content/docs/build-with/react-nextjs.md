@@ -1,6 +1,9 @@
 ---
 title: "React & Next.js"
 description: Add FeedSpring feeds to React and Next.js apps with the GraphQL API or attributes.
+head:
+  - tag: title
+    content: "React & Next.js Social Feeds | FeedSpring"
 ---
 
 There are two ways to add a FeedSpring feed to a React or Next.js app. Both use the same feed data.

@@ -1,6 +1,9 @@
 ---
 title: "Feed Options"
 description: Control how many posts render, which posts to skip, and the locale used for numbers, with the feed-options attribute.
+head:
+  - tag: title
+    content: "Feed Options: Limit, Skip & Locale | FeedSpring Attributes"
 ---
 
 `feed-options` is an attribute you place on the feed wrapper. It uses a pipe-delimited format:

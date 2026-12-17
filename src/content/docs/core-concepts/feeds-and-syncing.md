@@ -1,6 +1,9 @@
 ---
 title: "Feeds & Syncing"
 description: What a feed is, how FeedSpring keeps it updated, and how often content refreshes on each plan.
+head:
+  - tag: title
+    content: "How Feeds Sync & Refresh | FeedSpring"
 ---
 
 A feed is a connection between FeedSpring and a source like Instagram, Google Reviews, TikTok or Dribbble. Once connected, FeedSpring keeps your content updated automatically.

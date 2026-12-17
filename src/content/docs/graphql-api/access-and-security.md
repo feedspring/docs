@@ -1,6 +1,9 @@
 ---
 title: "Access & Security"
 description: How FeedSpring Feed IDs work as public keys, and how to restrict a feed to your own domains.
+head:
+  - tag: title
+    content: "GraphQL API Access & Security | FeedSpring"
 ---
 
 ## No API key

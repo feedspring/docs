@@ -1,6 +1,9 @@
 ---
 title: "Schema Reference"
 description: Discover the FeedSpring GraphQL schema through introspection or download it as an SDL file.
+head:
+  - tag: title
+    content: "GraphQL Schema Reference | FeedSpring API"
 ---
 
 GraphQL introspection is enabled, so GraphQL clients and code-generation tools can discover the schema directly from the endpoint.

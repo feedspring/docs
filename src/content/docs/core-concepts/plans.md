@@ -1,6 +1,9 @@
 ---
 title: "Plans"
 description: How many posts each feed holds, how often it refreshes, and the monthly view allowance on each plan.
+head:
+  - tag: title
+    content: "Plan Limits: Posts, Refresh Rates & Views | FeedSpring"
 ---
 
 Your plan decides how many posts each feed holds, how often FeedSpring refreshes it, and how many views your feeds can serve each month. Current prices are on the [pricing page](https://www.feedspring.com/pricing).

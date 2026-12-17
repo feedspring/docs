@@ -3,6 +3,9 @@ title: "Attributes"
 sidebar:
   label: "Overview"
 description: Build a live feed into any HTML page with three attributes. No build step, no backend, no JavaScript to write.
+head:
+  - tag: title
+    content: "HTML Attributes for Custom Social Feeds | FeedSpring"
 ---
 
 The Attributes delivery method lets you build a feed into any HTML page by adding two attributes to your own markup: one on a wrapper element, one on each post. FeedSpring handles data fetching, field injection, and updates automatically.

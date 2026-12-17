@@ -1,6 +1,9 @@
 ---
 title: "Troubleshooting"
 description: "Why an attributes feed isn't rendering, and how to fix it: a checklist, common mistakes and known issues."
+head:
+  - tag: title
+    content: "Feed Not Showing? Troubleshooting | FeedSpring Attributes"
 ---
 
 Attributes fail silently. A wrong field name, element or option produces no error — the element just stays empty. Work through this checklist first.

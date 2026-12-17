@@ -1,6 +1,9 @@
 ---
 title: "Errors"
-description: The GraphQL error format and every FeedSpring error code.
+description: "The GraphQL error format the FeedSpring API uses, and what every FeedSpring error code means, from feed_not_found to views_limit_reached."
+head:
+  - tag: title
+    content: "GraphQL API Error Codes | FeedSpring"
 ---
 
 The API uses the standard GraphQL error format. Application-specific error codes are available in `errors[].extensions.code`:

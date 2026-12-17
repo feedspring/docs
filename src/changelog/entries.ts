@@ -2,7 +2,7 @@ import { getCollection } from 'astro:content';
 
 export const changelog = {
   title: 'Changelog',
-  description: 'The latest FeedSpring product updates and news.',
+  description: 'The latest FeedSpring product updates: new feed sources, components, API features and dashboard improvements.',
 };
 
 export const formatDate = (date: Date) =>

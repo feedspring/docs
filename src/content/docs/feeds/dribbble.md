@@ -1,6 +1,9 @@
 ---
 title: "Dribbble"
 description: Display Dribbble shots and designer profile information as a live portfolio feed.
+head:
+  - tag: title
+    content: "Dribbble Feed Fields & GraphQL Query | FeedSpring"
 ---
 
 Use FeedSpring to display Dribbble shots on your site, portfolio images, titles, and profile information. Ideal for designers, studios, and agencies building a live portfolio.
